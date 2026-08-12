@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face { font-family: "Inter"; src: url("fonts/Inter-400-latin.woff2") format("woff2"); font-weight: 400; font-display: block; }
+      @font-face { font-family: "Inter"; src: url("fonts/Inter-700-latin.woff2") format("woff2"); font-weight: 700; font-display: block; }
+
+      :root {
+        --ink: #111111;
+        --muted: #555555;
+        --accent: #e8190f;
+        --bg: #ffffff;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+        background: #ffffff;
+        font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+      }
+      #stage { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--bg); }
+
+      .video-wrapper {
+        position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+        overflow: hidden; transform-origin: top left;
+      }
+      .video-wrapper video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+      .card-host { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; overflow: hidden; }
+      .card-host .card { position: relative; width: 100%; height: 100%; overflow: hidden; }
+
+      /* shared: hairline frame around the inset video (scale .44 -> 475x845 at x302,y60) */
+      .card[data-card-id="card-01"] .vframe,
+      .card[data-card-id="card-02"] .vframe,
+      .card[data-card-id="card-04"] .vframe,
+      .card[data-card-id="card-05"] .vframe,
+      .card[data-card-id="card-06"] .vframe,
+      .card[data-card-id="card-08"] .vframe,
+      .card[data-card-id="card-09"] .vframe {
+        position: absolute; left: 300px; top: 58px; width: 480px; height: 850px;
+        border: 2px solid var(--ink);
+      }
+      /* shared kicker style */
+      .card[data-card-id="card-01"] .kick,
+      .card[data-card-id="card-02"] .kick,
+      .card[data-card-id="card-04"] .kick,
+      .card[data-card-id="card-05"] .kick,
+      .card[data-card-id="card-06"] .kick,
+      .card[data-card-id="card-08"] .kick,
+      .card[data-card-id="card-09"] .kick,
+      .card[data-card-id="card-10"] .kick {
+        font-size: 25px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase;
+        color: var(--ink);
+      }
+      /* shared 2px hairline rule */
+      .card[data-card-id="card-01"] .rule,
+      .card[data-card-id="card-02"] .rule,
+      .card[data-card-id="card-03"] .rule,
+      .card[data-card-id="card-04"] .rule,
+      .card[data-card-id="card-05"] .rule,
+      .card[data-card-id="card-06"] .rule,
+      .card[data-card-id="card-08"] .rule,
+      .card[data-card-id="card-09"] .rule,
+      .card[data-card-id="card-10"] .rule {
+        height: 2px; background: var(--ink); transform-origin: left center;
+      }
+
+      /* ============ card-01 : hook — 6H x 5 TOOLS + toolchain map ============ */
+      .card[data-card-id="card-01"] .zone {
+        position: absolute; left: 64px; top: 960px; width: 952px; height: 920px; color: var(--ink);
+      }
+      .card[data-card-id="card-01"] .rule { position: absolute; left: 0; top: 0; width: 952px; }
+      .card[data-card-id="card-01"] .kick { position: absolute; left: 0; top: 26px; }
+      .card[data-card-id="card-01"] .statrow {
+        position: absolute; left: 0; top: 110px; display: flex; align-items: baseline; gap: 26px;
+      }
+      .card[data-card-id="card-01"] .n6 { font-size: 210px; font-weight: 700; line-height: 1; letter-spacing: -0.04em; }
+      .card[data-card-id="card-01"] .n5 { font-size: 210px; font-weight: 700; line-height: 1; letter-spacing: -0.04em; color: var(--accent); }
+      .card[data-card-id="card-01"] .unit { font-size: 52px; font-weight: 700; letter-spacing: -0.01em; }
+      .card[data-card-id="card-01"] .unit.red { color: var(--accent); }
+      .card[data-card-id="card-01"] .map {
+        position: absolute; left: 0; top: 430px; width: 952px; display: flex; align-items: center;
+      }
+      .card[data-card-id="card-01"] .node {
+        width: 148px; height: 112px; border: 2px solid var(--ink);
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+      }
+      .card[data-card-id="card-01"] .node .no { font-size: 22px; font-weight: 700; letter-spacing: 0.18em; color: var(--muted); }
+      .card[data-card-id="card-01"] .node .lbl { font-size: 26px; font-weight: 700; letter-spacing: 0.04em; }
+      .card[data-card-id="card-01"] .arr {
+        flex: 1; height: 2px; background: var(--ink); position: relative; transform-origin: left center;
+      }
+      .card[data-card-id="card-01"] .arr::after {
+        content: ""; position: absolute; right: -1px; top: -6px;
+        border-left: 12px solid var(--ink); border-top: 7px solid transparent; border-bottom: 7px solid transparent;
+      }
+      .card[data-card-id="card-01"] .sub { position: absolute; left: 0; top: 606px; font-size: 32px; color: var(--muted); }
+
+      /* ============ card-02 : pipeline pain — labeled map fragments ============ */
+      .card[data-card-id="card-02"] .zone {
+        position: absolute; left: 64px; top: 960px; width: 952px; height: 920px; color: var(--ink);
+      }
+      .card[data-card-id="card-02"] .rule { position: absolute; left: 0; top: 0; width: 952px; }
+      .card[data-card-id="card-02"] .kick { position: absolute; left: 0; top: 26px; }
+      .card[data-card-id="card-02"] .map {
+        position: absolute; left: 0; top: 130px; width: 952px; height: 560px;
+      }
+      .card[data-card-id="card-02"] .pnode {
+        position: absolute; left: 0; width: 470px; height: 108px; border: 2px solid var(--ink);
+        display: flex; align-items: center; gap: 20px; padding: 0 26px; background: #fff;
+      }
+      .card[data-card-id="card-02"] .pnode .no { font-size: 22px; font-weight: 700; letter-spacing: 0.16em; color: var(--muted); }
+      .card[data-card-id="card-02"] .pnode .lbl { font-size: 40px; font-weight: 700; letter-spacing: -0.01em; }
+      .card[data-card-id="card-02"] .pnode .where { font-size: 26px; color: var(--muted); margin-left: auto; }
+      .card[data-card-id="card-02"] .darr {
+        position: absolute; width: 2px; height: 36px; background: var(--ink); left: 60px; transform-origin: center top;
+      }
+      .card[data-card-id="card-02"] .darr::after {
+        content: ""; position: absolute; left: -6px; bottom: -1px;
+        border-top: 11px solid var(--ink); border-left: 7px solid transparent; border-right: 7px solid transparent;
+      }
+      .card[data-card-id="card-02"] #c2-n1 { top: 0; }
+      .card[data-card-id="card-02"] #c2-a1 { top: 108px; }
+      .card[data-card-id="card-02"] #c2-n2 { top: 144px; }
+      .card[data-card-id="card-02"] #c2-a2 { top: 252px; }
+      .card[data-card-id="card-02"] #c2-n3 { top: 288px; }
+      .card[data-card-id="card-02"] #c2-a3 { top: 396px; }
+      .card[data-card-id="card-02"] #c2-n4 { top: 432px; }
+      .card[data-card-id="card-02"] .stamp {
+        position: absolute; left: 560px; top: 240px;
+        border: 4px solid var(--accent); color: var(--accent);
+        font-size: 74px; font-weight: 700; letter-spacing: 0.08em; padding: 12px 30px;
+      }
+
+      /* ============ card-03 : FULLSCREEN — 5 nodes absorbed into one ============ */
+      .card[data-card-id="card-03"] .root {
+        position: absolute; inset: 0; background: var(--bg); color: var(--ink);
+      }
+      .card[data-card-id="card-03"] .rule { position: absolute; left: 64px; width: 952px; }
+      .card[data-card-id="card-03"] #c3-ruletop { top: 120px; }
+      .card[data-card-id="card-03"] #c3-rulebot { top: 1790px; }
+      .card[data-card-id="card-03"] .meta {
+        position: absolute; left: 64px; top: 146px; font-size: 24px; font-weight: 700;
+        letter-spacing: 0.24em; text-transform: uppercase;
+      }
+      .card[data-card-id="card-03"] .meta .red { color: var(--accent); }
+      .card[data-card-id="card-03"] .cluster {
+        position: absolute; left: 540px; top: 880px; width: 0; height: 0;
+      }
+      .card[data-card-id="card-03"] .mini {
+        position: absolute; left: -34px; top: -34px; width: 68px; height: 68px; border: 2px solid var(--ink);
+      }
+      .card[data-card-id="card-03"] .slab {
+        position: absolute; left: 156px; top: 796px; width: 768px; height: 168px;
+        background: var(--accent); color: #ffffff;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 88px; font-weight: 700; letter-spacing: -0.03em;
+      }
+      .card[data-card-id="card-03"] .tag {
+        position: absolute; left: 0; top: 1030px; width: 1080px; text-align: center;
+        font-size: 44px; font-weight: 400; color: var(--muted);
+      }
+      .card[data-card-id="card-03"] .tag b { color: var(--ink); font-weight: 700; }
+
+      /* ============ card-04 : upload — arrow into tray ============ */
+      .card[data-card-id="card-04"] .zone {
+        position: absolute; left: 64px; top: 1020px; width: 952px; height: 860px; color: var(--ink);
+      }
+      .card[data-card-id="card-04"] .rule { position: absolute; left: 0; top: 0; width: 952px; }
+      .card[data-card-id="card-04"] .kick { position: absolute; left: 0; top: 26px; }
+      .card[data-card-id="card-04"] .glyph { position: absolute; left: 0; top: 120px; width: 220px; height: 300px; }
+      .card[data-card-id="card-04"] .stem { position: absolute; left: 96px; top: 0; width: 16px; height: 130px; background: var(--ink); }
+      .card[data-card-id="card-04"] .head {
+        position: absolute; left: 70px; top: 128px; width: 0; height: 0;
+        border-left: 34px solid transparent; border-right: 34px solid transparent; border-top: 40px solid var(--ink);
+      }
+      .card[data-card-id="card-04"] .tray {
+        position: absolute; left: 20px; top: 196px; width: 168px; height: 74px;
+        border: 2px solid var(--ink); border-top: none;
+      }
+      .card[data-card-id="card-04"] .h1 {
+        position: absolute; left: 280px; top: 120px; font-size: 76px; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em;
+      }
+      .card[data-card-id="card-04"] .h2 {
+        position: absolute; left: 280px; top: 320px; font-size: 96px; font-weight: 700; letter-spacing: -0.02em;
+      }
+      .card[data-card-id="card-04"] .redrule { position: absolute; left: 280px; top: 440px; width: 420px; height: 8px; background: var(--accent); transform-origin: left center; }
+
+      /* ============ card-05 : waveform — every word, every pause ============ */
+      .card[data-card-id="card-05"] .zone {
+        position: absolute; left: 64px; top: 960px; width: 952px; height: 920px; color: var(--ink);
+      }
+      .card[data-card-id="card-05"] .rule { position: absolute; left: 0; top: 0; width: 952px; }
+      .card[data-card-id="card-05"] .kick { position: absolute; left: 0; top: 26px; }
+      .card[data-card-id="card-05"] .h1 {
+        position: absolute; left: 0; top: 90px; font-size: 84px; font-weight: 700; line-height: 1.04; letter-spacing: -0.02em;
+      }
+      .card[data-card-id="card-05"] .wave {
+        position: absolute; left: 36px; top: 330px; width: 880px; height: 170px;
+        display: flex; align-items: flex-end; gap: 8px;
+      }
+      .card[data-card-id="card-05"] .wv { width: 14px; background: var(--ink); transform-origin: center bottom; }
+      .card[data-card-id="card-05"] .base { position: absolute; left: 36px; top: 502px; width: 880px; }
+      .card[data-card-id="card-05"] .ticks {
+        position: absolute; left: 36px; top: 516px; width: 880px; display: flex; justify-content: space-between;
+      }
+      .card[data-card-id="card-05"] .tk { width: 3px; height: 16px; background: var(--ink); }
+      .card[data-card-id="card-05"] .pz { position: absolute; top: 508px; height: 8px; background: var(--accent); transform-origin: left center; }
+      .card[data-card-id="card-05"] #c5-p1 { left: 476px; width: 58px; }
+      .card[data-card-id="card-05"] #c5-p2 { left: 696px; width: 36px; }
+      .card[data-card-id="card-05"] .plab {
+        position: absolute; top: 548px; font-size: 22px; font-weight: 700; letter-spacing: 0.18em; color: var(--accent);
+      }
+      .card[data-card-id="card-05"] #c5-pl1 { left: 456px; }
+      .card[data-card-id="card-05"] #c5-pl2 { left: 676px; }
+      .card[data-card-id="card-05"] .sub { position: absolute; left: 0; top: 640px; font-size: 34px; color: var(--muted); line-height: 1.4; }
+
+      /* ============ card-06 : stat -> card / comparison -> diagram ============ */
+      .card[data-card-id="card-06"] .zone {
+        position: absolute; left: 64px; top: 960px; width: 952px; height: 920px; color: var(--ink);
+      }
+      .card[data-card-id="card-06"] .rule { position: absolute; left: 0; top: 0; width: 952px; }
+      .card[data-card-id="card-06"] .kick { position: absolute; left: 0; top: 26px; }
+      .card[data-card-id="card-06"] .vsep { position: absolute; left: 475px; top: 100px; width: 2px; height: 540px; background: var(--ink); transform-origin: center top; }
+      .card[data-card-id="card-06"] .col-lab { font-size: 30px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; position: absolute; }
+      .card[data-card-id="card-06"] #c6-lab-l { left: 0; top: 120px; }
+      .card[data-card-id="card-06"] #c6-lab-r { left: 540px; top: 120px; }
+      .card[data-card-id="card-06"] .arrow-b { font-size: 30px; color: var(--muted); position: absolute; }
+      .card[data-card-id="card-06"] #c6-arr-l { left: 0; top: 168px; }
+      .card[data-card-id="card-06"] #c6-arr-r { left: 540px; top: 168px; }
+      .card[data-card-id="card-06"] .mini-card {
+        position: absolute; left: 0; top: 230px; width: 400px; height: 350px;
+        border: 2px solid var(--ink); padding: 34px 36px;
+      }
+      .card[data-card-id="card-06"] .mini-card .mk { font-size: 22px; font-weight: 700; letter-spacing: 0.2em; color: var(--muted); }
+      .card[data-card-id="card-06"] .mini-card .mv { font-size: 128px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; margin-top: 24px; }
+      .card[data-card-id="card-06"] .mini-card .mr { width: 120px; height: 6px; background: var(--ink); margin-top: 28px; transform-origin: left center; }
+      .card[data-card-id="card-06"] .chart {
+        position: absolute; left: 540px; top: 250px; width: 380px; height: 300px;
+        display: flex; align-items: flex-end; gap: 34px; padding: 0 10px;
+      }
+      .card[data-card-id="card-06"] .bar { width: 92px; background: var(--ink); transform-origin: center bottom; }
+      .card[data-card-id="card-06"] .bar.red { background: var(--accent); }
+      .card[data-card-id="card-06"] .baseline { position: absolute; left: 540px; top: 552px; width: 380px; }
+
+      /* ============ card-07 : gets out of the way — minimal ============ */
+      .card[data-card-id="card-07"] .root { position: absolute; inset: 0; }
+      .card[data-card-id="card-07"] .band {
+        position: absolute; left: 0; top: 1560px; width: 1080px; text-align: center; color: var(--ink);
+      }
+      .card[data-card-id="card-07"] .cap {
+        display: inline-flex; align-items: center; gap: 28px;
+        font-size: 30px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
+        background: #ffffff; border: 2px solid var(--ink); padding: 26px 44px;
+      }
+      .card[data-card-id="card-07"] .dot { width: 14px; height: 14px; background: var(--accent); }
+
+      /* ============ card-08 : builds the whole thing — 4-track timeline ============ */
+      .card[data-card-id="card-08"] .zone {
+        position: absolute; left: 64px; top: 960px; width: 952px; height: 920px; color: var(--ink);
+      }
+      .card[data-card-id="card-08"] .rule { position: absolute; left: 0; top: 0; width: 952px; }
+      .card[data-card-id="card-08"] .kick { position: absolute; left: 0; top: 26px; }
+      .card[data-card-id="card-08"] .h1 {
+        position: absolute; left: 0; top: 82px; font-size: 68px; font-weight: 700; letter-spacing: -0.02em;
+      }
+      .card[data-card-id="card-08"] .lanes { position: absolute; left: 0; top: 220px; width: 952px; }
+      .card[data-card-id="card-08"] .lane { position: absolute; left: 0; width: 952px; height: 78px; }
+      .card[data-card-id="card-08"] #c8-lane1 { top: 0; }
+      .card[data-card-id="card-08"] #c8-lane2 { top: 104px; }
+      .card[data-card-id="card-08"] #c8-lane3 { top: 208px; }
+      .card[data-card-id="card-08"] #c8-lane4 { top: 312px; }
+      .card[data-card-id="card-08"] .lane .ll {
+        position: absolute; left: 0; top: 24px; width: 200px;
+        font-size: 26px; font-weight: 700; letter-spacing: 0.14em;
+      }
+      .card[data-card-id="card-08"] .lane .trk {
+        position: absolute; left: 220px; top: 0; width: 732px; height: 78px; border: 2px solid var(--ink);
+      }
+      .card[data-card-id="card-08"] .lanes > .fill {
+        position: absolute; left: 228px; top: 10px; width: 716px; height: 58px; background: var(--ink); transform-origin: left center;
+      }
+      .card[data-card-id="card-08"] .phead {
+        position: absolute; left: 220px; top: 214px; width: 4px; height: 396px; background: var(--accent);
+      }
+      .card[data-card-id="card-08"] .sub { position: absolute; left: 0; top: 680px; font-size: 34px; color: var(--muted); }
+      .card[data-card-id="card-08"] .sub b { color: var(--ink); }
+
+      /* ============ card-09 : every layer editable — exploded stack + cursor ============ */
+      .card[data-card-id="card-09"] .zone {
+        position: absolute; left: 64px; top: 960px; width: 952px; height: 920px; color: var(--ink);
+      }
+      .card[data-card-id="card-09"] .rule { position: absolute; left: 0; top: 0; width: 952px; }
+      .card[data-card-id="card-09"] .kick { position: absolute; left: 0; top: 26px; }
+      .card[data-card-id="card-09"] .h1 {
+        position: absolute; left: 0; top: 82px; font-size: 68px; font-weight: 700; letter-spacing: -0.02em;
+      }
+      .card[data-card-id="card-09"] .h1 .red { color: var(--accent); }
+      .card[data-card-id="card-09"] .layer {
+        position: absolute; width: 520px; height: 88px; border: 2px solid var(--ink); background: #ffffff;
+        display: flex; align-items: center; padding: 0 30px;
+        font-size: 32px; font-weight: 700; letter-spacing: 0.1em;
+      }
+      .card[data-card-id="card-09"] #c9-l1 { left: 108px; top: 240px; }
+      .card[data-card-id="card-09"] #c9-l2 { left: 72px; top: 350px; border-color: var(--accent); color: var(--accent); }
+      .card[data-card-id="card-09"] #c9-l3 { left: 36px; top: 460px; }
+      .card[data-card-id="card-09"] #c9-l4 { left: 0; top: 570px; }
+      .card[data-card-id="card-09"] .cursor { position: absolute; left: 660px; top: 366px; width: 56px; height: 60px; }
+      .card[data-card-id="card-09"] .sub { position: absolute; left: 0; top: 720px; font-size: 36px; color: var(--muted); }
+      .card[data-card-id="card-09"] .sub b { color: var(--ink); }
+
+      /* ============ card-10 : FULLSCREEN close — 6h vs 6min bars ============ */
+      .card[data-card-id="card-10"] .root {
+        position: absolute; inset: 0; background: var(--bg); color: var(--ink);
+      }
+      .card[data-card-id="card-10"] .rule { position: absolute; left: 100px; width: 880px; }
+      .card[data-card-id="card-10"] #c10-ruletop { top: 150px; }
+      .card[data-card-id="card-10"] #c10-rulebot { top: 1760px; }
+      .card[data-card-id="card-10"] .kick { position: absolute; left: 100px; top: 178px; }
+      .card[data-card-id="card-10"] .blab {
+        position: absolute; left: 100px; font-size: 34px; font-weight: 700; letter-spacing: 0.06em;
+      }
+      .card[data-card-id="card-10"] #c10-lab1 { top: 360px; }
+      .card[data-card-id="card-10"] #c10-lab2 { top: 560px; }
+      .card[data-card-id="card-10"] #c10-lab2 .min { color: var(--accent); }
+      .card[data-card-id="card-10"] .bbar { position: absolute; left: 100px; height: 56px; transform-origin: left center; }
+      .card[data-card-id="card-10"] #c10-bar1 { top: 420px; width: 880px; background: var(--ink); }
+      .card[data-card-id="card-10"] #c10-bar2 { top: 620px; width: 15px; background: var(--accent); }
+      .card[data-card-id="card-10"] .ratio { position: absolute; left: 150px; top: 620px; font-size: 30px; font-weight: 400; color: var(--muted); line-height: 56px; }
+      .card[data-card-id="card-10"] .hero {
+        position: absolute; left: 100px; top: 800px; width: 880px;
+        font-size: 130px; font-weight: 700; line-height: 1.0; letter-spacing: -0.035em;
+      }
+      .card[data-card-id="card-10"] .hero .small { font-size: 46px; font-weight: 400; color: var(--muted); letter-spacing: 0; display: block; margin-bottom: 18px; }
+      .card[data-card-id="card-10"] .cta {
+        position: absolute; left: 100px; top: 1240px; width: 880px;
+        font-size: 62px; font-weight: 700; line-height: 1.18; letter-spacing: -0.015em;
+      }
+      .card[data-card-id="card-10"] .cta .dim { color: var(--muted); font-weight: 400; }
+      .card[data-card-id="card-10"] .mark {
+        position: absolute; left: 100px; top: 1660px; display: flex; align-items: center; gap: 24px;
+        font-size: 44px; font-weight: 700; letter-spacing: -0.01em;
+      }
+      .card[data-card-id="card-10"] .mark .sq { width: 30px; height: 30px; background: var(--accent); }
+    </style>
+  </head>
+  <body>
+    <div id="stage" data-composition-id="talking-head-recut" data-start="0" data-duration="57.1" data-fps="30" data-width="1080" data-height="1920">
+      <div class="video-wrapper" id="video-wrap">
+        <video id="bg-video" src="input-video.mp4" muted playsinline data-start="0" data-duration="57.1" data-track-index="1"></video>
+      </div>
+      <audio id="source-audio" src="input-video.mp4" data-start="0" data-duration="57.1" data-track-index="10" data-volume="1"></audio>
+
+      <!-- card-01 : hook -->
+      <div class="card-host clip" data-card-id="card-01" data-start="0.9" data-duration="5.8" data-track-index="2">
+        <div class="card" data-card-id="card-01">
+          <div class="root">
+            <div class="vframe" id="c1-frame"></div>
+            <div class="zone">
+              <div class="rule" id="c1-rule"></div>
+              <div class="kick" id="c1-kick">Every short you&rsquo;ve seen this week</div>
+              <div class="statrow">
+                <span class="n6" id="c1-n6">6</span><span class="unit" id="c1-u6">HRS</span>
+                <span class="unit" id="c1-x">&times;</span>
+                <span class="n5" id="c1-n5">5</span><span class="unit red" id="c1-u5">TOOLS</span>
+              </div>
+              <div class="map">
+                <div class="node" id="c1-nd1"><span class="no">01</span><span class="lbl">TOOL</span></div>
+                <div class="arr" id="c1-ar1"></div>
+                <div class="node" id="c1-nd2"><span class="no">02</span><span class="lbl">TOOL</span></div>
+                <div class="arr" id="c1-ar2"></div>
+                <div class="node" id="c1-nd3"><span class="no">03</span><span class="lbl">TOOL</span></div>
+                <div class="arr" id="c1-ar3"></div>
+                <div class="node" id="c1-nd4"><span class="no">04</span><span class="lbl">TOOL</span></div>
+                <div class="arr" id="c1-ar4"></div>
+                <div class="node" id="c1-nd5"><span class="no">05</span><span class="lbl">TOOL</span></div>
+              </div>
+              <div class="sub" id="c1-sub">one chain of tools. per video.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- card-02 : pipeline pain -->
+      <div class="card-host clip" data-card-id="card-02" data-start="6.7" data-duration="8.3" data-track-index="2">
+        <div class="card" data-card-id="card-02">
+          <div class="root">
+            <div class="vframe" id="c2-frame"></div>
+            <div class="zone">
+              <div class="rule" id="c2-rule"></div>
+              <div class="kick" id="c2-kick">The pipeline</div>
+              <div class="map">
+                <div class="pnode" id="c2-n1"><span class="no">01</span><span class="lbl">TRANSCRIBE</span><span class="where">here</span></div>
+                <div class="darr" id="c2-a1"></div>
+                <div class="pnode" id="c2-n2"><span class="no">02</span><span class="lbl">CUT</span><span class="where">there</span></div>
+                <div class="darr" id="c2-a2"></div>
+                <div class="pnode" id="c2-n3"><span class="no">03</span><span class="lbl">DESIGN</span><span class="where">somewhere else</span></div>
+                <div class="darr" id="c2-a3"></div>
+                <div class="pnode" id="c2-n4"><span class="no">04</span><span class="lbl">TIMELINE</span><span class="where">drag it all</span></div>
+                <div class="stamp" id="c2-stamp">PRAY</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- card-03 : FULLSCREEN cloudclips absorbs the chain -->
+      <div class="card-host clip" data-card-id="card-03" data-start="15.166" data-duration="2.166" data-track-index="2">
+        <div class="card" data-card-id="card-03">
+          <div class="root">
+            <div class="rule" id="c3-ruletop"></div>
+            <div class="rule" id="c3-rulebot"></div>
+            <div class="meta" id="c3-meta">5 tools <span class="red">&rarr;</span> 1</div>
+            <div class="cluster">
+              <div class="mini" id="c3-m1"></div>
+              <div class="mini" id="c3-m2"></div>
+              <div class="mini" id="c3-m3"></div>
+              <div class="mini" id="c3-m4"></div>
+              <div class="mini" id="c3-m5"></div>
+            </div>
+            <div class="slab" id="c3-slab">CloudClips</div>
+            <div class="tag" id="c3-tag">built <b>to stop that.</b></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- card-04 : upload raw footage -->
+      <div class="card-host clip" data-card-id="card-04" data-start="17.533" data-duration="2.467" data-track-index="2">
+        <div class="card" data-card-id="card-04">
+          <div class="root">
+            <div class="vframe" id="c4-frame"></div>
+            <div class="zone">
+              <div class="rule" id="c4-rule"></div>
+              <div class="kick" id="c4-kick">Step one. The only step.</div>
+              <div class="glyph" id="c4-glyph">
+                <div class="stem" id="c4-stem"></div>
+                <div class="head" id="c4-head"></div>
+                <div class="tray" id="c4-tray"></div>
+              </div>
+              <div class="h1" id="c4-h1">UPLOAD YOUR<br />RAW FOOTAGE.</div>
+              <div class="h2" id="c4-h2">THAT&rsquo;S IT.</div>
+              <div class="redrule" id="c4-redrule"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- card-05 : waveform, every word / every pause -->
+      <div class="card-host clip" data-card-id="card-05" data-start="20.233" data-duration="7.0" data-track-index="2">
+        <div class="card" data-card-id="card-05">
+          <div class="root">
+            <div class="vframe" id="c5-frame"></div>
+            <div class="zone">
+              <div class="rule" id="c5-rule"></div>
+              <div class="kick" id="c5-kick">CloudClips reads the audio</div>
+              <div class="h1" id="c5-h1">EVERY WORD.<br />EVERY PAUSE.</div>
+              <div class="wave" id="c5-wave">
+                <div class="wv" style="height:36px"></div>
+                <div class="wv" style="height:62px"></div>
+                <div class="wv" style="height:88px"></div>
+                <div class="wv" style="height:120px"></div>
+                <div class="wv" style="height:74px"></div>
+                <div class="wv" style="height:44px"></div>
+                <div class="wv" style="height:98px"></div>
+                <div class="wv" style="height:132px"></div>
+                <div class="wv" style="height:80px"></div>
+                <div class="wv" style="height:52px"></div>
+                <div class="wv" style="height:30px"></div>
+                <div class="wv" style="height:70px"></div>
+                <div class="wv" style="height:110px"></div>
+                <div class="wv" style="height:140px"></div>
+                <div class="wv" style="height:90px"></div>
+                <div class="wv" style="height:58px"></div>
+                <div class="wv" style="height:34px"></div>
+                <div class="wv" style="height:76px"></div>
+                <div class="wv" style="height:118px"></div>
+                <div class="wv" style="height:96px"></div>
+                <div class="wv" style="height:14px"></div>
+                <div class="wv" style="height:14px"></div>
+                <div class="wv" style="height:14px"></div>
+                <div class="wv" style="height:64px"></div>
+                <div class="wv" style="height:102px"></div>
+                <div class="wv" style="height:134px"></div>
+                <div class="wv" style="height:84px"></div>
+                <div class="wv" style="height:50px"></div>
+                <div class="wv" style="height:28px"></div>
+                <div class="wv" style="height:72px"></div>
+                <div class="wv" style="height:14px"></div>
+                <div class="wv" style="height:14px"></div>
+                <div class="wv" style="height:108px"></div>
+                <div class="wv" style="height:126px"></div>
+                <div class="wv" style="height:78px"></div>
+                <div class="wv" style="height:46px"></div>
+                <div class="wv" style="height:92px"></div>
+                <div class="wv" style="height:124px"></div>
+                <div class="wv" style="height:66px"></div>
+                <div class="wv" style="height:38px"></div>
+              </div>
+              <div class="rule base" id="c5-base"></div>
+              <div class="ticks" id="c5-ticks">
+                <div class="tk"></div><div class="tk"></div><div class="tk"></div><div class="tk"></div>
+                <div class="tk"></div><div class="tk"></div><div class="tk"></div><div class="tk"></div>
+                <div class="tk"></div><div class="tk"></div><div class="tk"></div><div class="tk"></div>
+                <div class="tk"></div><div class="tk"></div><div class="tk"></div><div class="tk"></div>
+                <div class="tk"></div><div class="tk"></div><div class="tk"></div><div class="tk"></div>
+                <div class="tk"></div><div class="tk"></div><div class="tk"></div><div class="tk"></div>
+              </div>
+              <div class="pz" id="c5-p1"></div>
+              <div class="pz" id="c5-p2"></div>
+              <div class="plab" id="c5-pl1">PAUSE</div>
+              <div class="plab" id="c5-pl2">PAUSE</div>
+              <div class="sub" id="c5-sub">&hellip;and decides what each moment<br />should look like.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- card-06 : stat->card / comparison->diagram -->
+      <div class="card-host clip" data-card-id="card-06" data-start="27.4" data-duration="3.7" data-track-index="2">
+        <div class="card" data-card-id="card-06">
+          <div class="root">
+            <div class="vframe" id="c6-frame"></div>
+            <div class="zone">
+              <div class="rule" id="c6-rule"></div>
+              <div class="kick" id="c6-kick">Moment &rarr; treatment</div>
+              <div class="vsep" id="c6-vsep"></div>
+              <div class="col-lab" id="c6-lab-l">A stat</div>
+              <div class="arrow-b" id="c6-arr-l">&darr; becomes a card</div>
+              <div class="col-lab" id="c6-lab-r">A comparison</div>
+              <div class="arrow-b" id="c6-arr-r">&darr; becomes a diagram</div>
+              <div class="mini-card" id="c6-card">
+                <div class="mk">RETENTION</div>
+                <div class="mv">37%</div>
+                <div class="mr" id="c6-mr"></div>
+              </div>
+              <div class="chart" id="c6-chart">
+                <div class="bar" id="c6-b1" style="height:150px"></div>
+                <div class="bar red" id="c6-b2" style="height:270px"></div>
+                <div class="bar" id="c6-b3" style="height:200px"></div>
+              </div>
+              <div class="rule baseline" id="c6-baseline"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- card-07 : just being human — minimal, gets out of the way -->
+      <div class="card-host clip" data-card-id="card-07" data-start="31.166" data-duration="2.234" data-track-index="2">
+        <div class="card" data-card-id="card-07">
+          <div class="root">
+            <div class="band" id="c7-band">
+              <div class="cap" id="c7-cap"><span class="dot"></span>WHEN YOU&rsquo;RE JUST BEING HUMAN</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- card-08 : builds the whole thing — 4-track timeline -->
+      <div class="card-host clip" data-card-id="card-08" data-start="37.0" data-duration="7.85" data-track-index="2">
+        <div class="card" data-card-id="card-08">
+          <div class="root">
+            <div class="vframe" id="c8-frame"></div>
+            <div class="zone">
+              <div class="rule" id="c8-rule"></div>
+              <div class="kick" id="c8-kick">Then it builds</div>
+              <div class="h1" id="c8-h1">THE WHOLE THING.</div>
+              <div class="lanes">
+                <div class="lane" id="c8-lane1">
+                  <div class="ll">CAPTIONS</div>
+                  <div class="trk"></div>
+                </div>
+                <div class="lane" id="c8-lane2">
+                  <div class="ll">GRAPHICS</div>
+                  <div class="trk"></div>
+                </div>
+                <div class="lane" id="c8-lane3">
+                  <div class="ll">TIMING</div>
+                  <div class="trk"></div>
+                </div>
+                <div class="lane" id="c8-lane4">
+                  <div class="ll">SOUND</div>
+                  <div class="trk"></div>
+                </div>
+                <div class="fill" id="c8-f1" style="top:10px"></div>
+                <div class="fill" id="c8-f2" style="top:114px"></div>
+                <div class="fill" id="c8-f3" style="top:218px"></div>
+                <div class="fill" id="c8-f4" style="top:322px"></div>
+              </div>
+              <div class="phead" id="c8-phead"></div>
+              <div class="sub" id="c8-sub">and it&rsquo;s <b>not just a baked video.</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- card-09 : every layer editable — exploded stack + cursor -->
+      <div class="card-host clip" data-card-id="card-09" data-start="45.033" data-duration="5.567" data-track-index="2">
+        <div class="card" data-card-id="card-09">
+          <div class="root">
+            <div class="vframe" id="c9-frame"></div>
+            <div class="zone">
+              <div class="rule" id="c9-rule"></div>
+              <div class="kick" id="c9-kick">The part that matters</div>
+              <div class="h1" id="c9-h1">EVERY LAYER <span class="red">STILL EDITABLE.</span></div>
+              <div class="layer" id="c9-l1">CAPTIONS</div>
+              <div class="layer" id="c9-l2">GRAPHICS</div>
+              <div class="layer" id="c9-l3">TIMING</div>
+              <div class="layer" id="c9-l4">SOUND</div>
+              <svg class="cursor" id="c9-cursor" viewBox="0 0 56 60" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="2,2 2,46 14,36 22,56 32,52 24,32 40,30" fill="#111111" stroke="#ffffff" stroke-width="3" />
+              </svg>
+              <div class="sub" id="c9-sub">change it yourself &mdash; <b>or just ask.</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- card-10 : FULLSCREEN close — 6h vs 6min -->
+      <div class="card-host clip" data-card-id="card-10" data-start="50.8" data-duration="6.3" data-track-index="2">
+        <div class="card" data-card-id="card-10">
+          <div class="root">
+            <div class="rule" id="c10-ruletop"></div>
+            <div class="rule" id="c10-rulebot"></div>
+            <div class="kick" id="c10-kick">The math</div>
+            <div class="blab" id="c10-lab1">6 HOURS</div>
+            <div class="bbar" id="c10-bar1"></div>
+            <div class="blab" id="c10-lab2"><span class="min">6 MINUTES</span></div>
+            <div class="bbar" id="c10-bar2"></div>
+            <div class="ratio" id="c10-ratio">60&times; shorter</div>
+            <div class="hero" id="c10-hero"><span class="small">six hours becomes</span>SIX MINUTES.</div>
+            <div class="cta" id="c10-cta"><span class="dim">Upload your footage.</span><br />Get your edit back.</div>
+            <div class="mark" id="c10-mark"><span class="sq"></span>CloudClips</div>
+          </div>
+        </div>
+      </div>
+
+      <script src="vendor/gsap.min.js"></script>
+      <script>
+        (function () {
+          var tl = window.gsap.timeline({ paused: true });
+          var Q = function (t) { return Math.round(t * 30) / 30; };
+
+          function enter(id, t, from, to) {
+            tl.fromTo('.card-host[data-card-id="' + id + '"]',
+              Object.assign({ opacity: 0 }, from || {}),
+              Object.assign({ opacity: 1, duration: 0.35, ease: "power2.out" }, to || {}), Q(t));
+          }
+          function exit(id, t) {
+            tl.to('.card-host[data-card-id="' + id + '"]', { opacity: 0, duration: 0.3, ease: "power2.in" }, Q(t));
+          }
+
+          /* ---- video choreography: full -> inset(top 44%) -> full (breathing) -> inset ---- */
+          tl.fromTo('#video-wrap', { scale: 1, x: 0, y: 0 },
+            { scale: 0.44, x: 302, y: 60, duration: 0.5, ease: "power3.inOut" }, Q(0.7));
+          tl.to('#video-wrap', { scale: 1, x: 0, y: 0, duration: 0.5, ease: "power3.inOut" }, Q(33.0));
+          tl.to('#video-wrap', { scale: 0.44, x: 302, y: 60, duration: 0.5, ease: "power3.inOut" }, Q(36.6));
+
+          /* ---- card-01 : hook  0.9-6.7 ---- */
+          enter("card-01", 0.9);
+          tl.fromTo('#c1-rule', { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, Q(0.93));
+          tl.fromTo('#c1-kick', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, Q(1.04));
+          tl.fromTo('#c1-n6', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, Q(3.84));
+          tl.fromTo('#c1-u6', { opacity: 0 }, { opacity: 1, duration: 0.3 }, Q(4.16));
+          tl.fromTo('#c1-x', { opacity: 0 }, { opacity: 1, duration: 0.25 }, Q(4.72));
+          tl.fromTo('#c1-n5', { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, Q(4.96));
+          tl.fromTo('#c1-u5', { opacity: 0 }, { opacity: 1, duration: 0.3 }, Q(5.36));
+          tl.fromTo('#c1-nd1', { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, Q(4.96));
+          tl.fromTo('#c1-ar1', { scaleX: 0 }, { scaleX: 1, duration: 0.2, ease: "power2.out" }, Q(5.12));
+          tl.fromTo('#c1-nd2', { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, Q(5.2));
+          tl.fromTo('#c1-ar2', { scaleX: 0 }, { scaleX: 1, duration: 0.2, ease: "power2.out" }, Q(5.36));
+          tl.fromTo('#c1-nd3', { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, Q(5.44));
+          tl.fromTo('#c1-ar3', { scaleX: 0 }, { scaleX: 1, duration: 0.2, ease: "power2.out" }, Q(5.6));
+          tl.fromTo('#c1-nd4', { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, Q(5.68));
+          tl.fromTo('#c1-ar4', { scaleX: 0 }, { scaleX: 1, duration: 0.2, ease: "power2.out" }, Q(5.84));
+          tl.fromTo('#c1-nd5', { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, Q(5.92));
+          tl.fromTo('#c1-sub', { opacity: 0 }, { opacity: 1, duration: 0.3 }, Q(6.16));
+          exit("card-01", 6.4);
+
+          /* ---- card-02 : pipeline pain  6.7-15.0 ---- */
+          enter("card-02", 6.72);
+          tl.fromTo('#c2-rule', { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, Q(6.75));
+          tl.fromTo('#c2-kick', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, Q(6.8));
+          tl.fromTo('#c2-n1', { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, Q(6.88));
+          tl.fromTo('#c2-a1', { scaleY: 0 }, { scaleY: 1, duration: 0.25, ease: "power2.out" }, Q(8.2));
+          tl.fromTo('#c2-n2', { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, Q(8.48));
+          tl.fromTo('#c2-a2', { scaleY: 0 }, { scaleY: 1, duration: 0.25, ease: "power2.out" }, Q(9.65));
+          tl.fromTo('#c2-n3', { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, Q(9.92));
+          tl.fromTo('#c2-a3', { scaleY: 0 }, { scaleY: 1, duration: 0.25, ease: "power2.out" }, Q(13.4));
+          tl.fromTo('#c2-n4', { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, Q(13.68));
+          /* the chain fragments / jitters apart */
+          tl.to('#c2-n1', { rotation: -4, x: -26, y: -14, duration: 0.35, ease: "power1.inOut" }, Q(14.4));
+          tl.to('#c2-n2', { rotation: 3, x: 34, y: 8, duration: 0.35, ease: "power1.inOut" }, Q(14.44));
+          tl.to('#c2-n3', { rotation: -2.5, x: -18, y: 16, duration: 0.35, ease: "power1.inOut" }, Q(14.48));
+          tl.to('#c2-n4', { rotation: 5, x: 28, y: -10, duration: 0.35, ease: "power1.inOut" }, Q(14.52));
+          tl.to('#c2-a1', { opacity: 0.15, duration: 0.3 }, Q(14.4));
+          tl.to('#c2-a2', { opacity: 0.15, duration: 0.3 }, Q(14.4));
+          tl.to('#c2-a3', { opacity: 0.15, duration: 0.3 }, Q(14.4));
+          tl.fromTo('#c2-stamp', { opacity: 0, scale: 1.7, rotation: -8 },
+            { opacity: 1, scale: 1, rotation: -8, duration: 0.22, ease: "power3.in" }, Q(14.33));
+          exit("card-02", 14.7);
+
+          /* ---- card-03 : FULLSCREEN absorb  15.166-17.33 ---- */
+          enter("card-03", 15.166, null, { duration: 0.25 });
+          tl.fromTo('#c3-ruletop', { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, Q(15.2));
+          tl.fromTo('#c3-rulebot', { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, Q(15.2));
+          tl.fromTo('#c3-meta', { opacity: 0 }, { opacity: 1, duration: 0.3 }, Q(15.3));
+          tl.fromTo('#c3-m1', { opacity: 1, x: -390, y: -300, scale: 1 }, { x: 0, y: 0, scale: 0.25, opacity: 0, duration: 0.5, ease: "power3.in" }, Q(15.33));
+          tl.fromTo('#c3-m2', { opacity: 1, x: 390, y: -300, scale: 1 }, { x: 0, y: 0, scale: 0.25, opacity: 0, duration: 0.5, ease: "power3.in" }, Q(15.36));
+          tl.fromTo('#c3-m3', { opacity: 1, x: -420, y: 240, scale: 1 }, { x: 0, y: 0, scale: 0.25, opacity: 0, duration: 0.5, ease: "power3.in" }, Q(15.4));
+          tl.fromTo('#c3-m4', { opacity: 1, x: 420, y: 240, scale: 1 }, { x: 0, y: 0, scale: 0.25, opacity: 0, duration: 0.5, ease: "power3.in" }, Q(15.43));
+          tl.fromTo('#c3-m5', { opacity: 1, x: 0, y: -430, scale: 1 }, { x: 0, y: 0, scale: 0.25, opacity: 0, duration: 0.5, ease: "power3.in" }, Q(15.46));
+          tl.fromTo('#c3-slab', { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, Q(15.76));
+          tl.fromTo('#c3-tag', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, Q(16.72));
+          exit("card-03", 17.03);
+
+          /* ---- card-04 : upload  17.533-20.0 ---- */
+          enter("card-04", 17.55, { y: 40 }, { y: 0 });
+          tl.fromTo('#c4-rule', { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, Q(17.6));
+          tl.fromTo('#c4-stem', { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, Q(17.68));
+          tl.fromTo('#c4-head', { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, Q(17.68));
+          tl.fromTo('#c4-tray', { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.5)" }, Q(18.16));
+          tl.fromTo('#c4-h1', { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, Q(17.68));
+          tl.fromTo('#c4-h2', { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, Q(19.28));
+          tl.fromTo('#c4-redrule', { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power2.out" }, Q(19.44));
+          exit("card-04", 19.66);
+
+          /* ---- card-05 : waveform  20.233-27.233 ---- */
+          enter("card-05", 20.24);
+          tl.fromTo('#c5-rule', { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, Q(20.27));
+          tl.fromTo('#c5-kick', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, Q(20.3));
+          tl.fromTo('#c5-base', { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power2.out" }, Q(20.4));
+          tl.fromTo('.card[data-card-id="card-05"] .wv', { scaleY: 0 },
+            { scaleY: 1, duration: 0.35, ease: "power2.out", stagger: 0.016 }, Q(20.64));
+          tl.fromTo('#c5-h1', { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, Q(21.12));
+          tl.fromTo('.card[data-card-id="card-05"] .tk', { opacity: 0, y: -10 },
+            { opacity: 1, y: 0, duration: 0.25, ease: "power2.out", stagger: 0.012 }, Q(22.88));
+          tl.fromTo('#c5-p1', { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, Q(23.92));
+          tl.fromTo('#c5-pl1', { opacity: 0 }, { opacity: 1, duration: 0.25 }, Q(24.05));
+          tl.fromTo('#c5-p2', { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, Q(24.16));
+          tl.fromTo('#c5-pl2', { opacity: 0 }, { opacity: 1, duration: 0.25 }, Q(24.3));
+          tl.fromTo('#c5-sub', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, Q(25.28));
+          exit("card-05", 26.93);
+
+          /* ---- card-06 : stat->card / comparison->diagram  27.4-30.9 ---- */
+          enter("card-06", 27.4);
+          tl.fromTo('#c6-rule', { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, Q(27.43));
+          tl.fromTo('#c6-kick', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, Q(27.46));
+          tl.fromTo('#c6-vsep', { scaleY: 0 }, { scaleY: 1, duration: 0.4, ease: "power2.out" }, Q(27.5));
+          tl.fromTo('#c6-lab-l', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, Q(27.6));
+          tl.fromTo('#c6-arr-l', { opacity: 0 }, { opacity: 1, duration: 0.3 }, Q(28.0));
+          tl.fromTo('#c6-card', { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, Q(28.4));
+          tl.fromTo('#c6-mr', { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, Q(28.75));
+          tl.fromTo('#c6-lab-r', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, Q(29.2));
+          tl.fromTo('#c6-arr-r', { opacity: 0 }, { opacity: 1, duration: 0.3 }, Q(29.76));
+          tl.fromTo('#c6-baseline', { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, Q(30.1));
+          tl.fromTo('#c6-b1', { scaleY: 0 }, { scaleY: 1, duration: 0.35, ease: "power2.out" }, Q(30.24));
+          tl.fromTo('#c6-b2', { scaleY: 0 }, { scaleY: 1, duration: 0.35, ease: "power2.out" }, Q(30.36));
+          tl.fromTo('#c6-b3', { scaleY: 0 }, { scaleY: 1, duration: 0.35, ease: "power2.out" }, Q(30.48));
+          exit("card-06", 30.8);
+
+          /* ---- card-07 : minimal caption, literally gets out of the way  31.166-33.4 ---- */
+          enter("card-07", 31.2, { y: 50 }, { y: 0, ease: "power3.out" });
+          /* slides down and away exactly on "gets out of the way" */
+          tl.to('.card-host[data-card-id="card-07"]', { opacity: 0, y: 120, duration: 0.45, ease: "power2.in" }, Q(32.8));
+
+          /* breathing 33.5-36.8 : clean full-bleed video, no cards */
+
+          /* ---- card-08 : 4-track timeline  37.0-44.85 ---- */
+          enter("card-08", 37.1);
+          tl.fromTo('#c8-rule', { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, Q(37.13));
+          tl.fromTo('#c8-kick', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, Q(37.2));
+          tl.fromTo('#c8-h1', { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, Q(37.52));
+          tl.fromTo('#c8-lane1', { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }, Q(37.9));
+          tl.fromTo('#c8-lane2', { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }, Q(38.0));
+          tl.fromTo('#c8-lane3', { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }, Q(38.1));
+          tl.fromTo('#c8-lane4', { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }, Q(38.2));
+          tl.fromTo('#c8-f1', { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, Q(38.64));
+          tl.fromTo('#c8-f2', { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, Q(39.36));
+          tl.fromTo('#c8-f3', { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, Q(40.0));
+          tl.fromTo('#c8-f4', { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, Q(40.56));
+          tl.fromTo('#c8-phead', { opacity: 0 }, { opacity: 1, duration: 0.2 }, Q(38.64));
+          tl.fromTo('#c8-phead', { x: 0 }, { x: 724, duration: 2.4, ease: "none" }, Q(38.64));
+          tl.fromTo('#c8-sub', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, Q(43.12));
+          exit("card-08", 44.55);
+
+          /* ---- card-09 : layer stack + cursor nudge  45.033-50.6 ---- */
+          enter("card-09", 45.05);
+          tl.fromTo('#c9-rule', { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, Q(45.08));
+          tl.fromTo('#c9-kick', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, Q(45.1));
+          tl.fromTo('#c9-h1', { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, Q(45.12));
+          tl.fromTo('#c9-l1', { opacity: 0, x: 90 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, Q(45.44));
+          tl.fromTo('#c9-l2', { opacity: 0, x: 90 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, Q(45.56));
+          tl.fromTo('#c9-l3', { opacity: 0, x: 90 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, Q(45.68));
+          tl.fromTo('#c9-l4', { opacity: 0, x: 90 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, Q(45.8));
+          tl.fromTo('#c9-cursor', { opacity: 0, x: 180, y: 60 }, { opacity: 1, x: 0, y: 0, duration: 0.45, ease: "power3.out" }, Q(47.36));
+          /* cursor pushes the red GRAPHICS layer on "change it yourself" */
+          tl.to('#c9-cursor', { x: -120, duration: 0.3, ease: "power2.inOut" }, Q(48.56));
+          tl.to('#c9-l2', { x: 64, duration: 0.3, ease: "back.out(2)" }, Q(48.66));
+          tl.fromTo('#c9-sub', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, Q(49.6));
+          exit("card-09", 50.3);
+
+          /* ---- card-10 : FULLSCREEN close  50.8-57.1 ---- */
+          enter("card-10", 50.8, null, { duration: 0.3 });
+          tl.fromTo('#c10-ruletop', { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, Q(50.84));
+          tl.fromTo('#c10-rulebot', { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, Q(50.84));
+          tl.fromTo('#c10-kick', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, Q(50.86));
+          tl.fromTo('#c10-lab1', { opacity: 0 }, { opacity: 1, duration: 0.25 }, Q(50.88));
+          tl.fromTo('#c10-bar1', { scaleX: 0 }, { scaleX: 1, duration: 0.55, ease: "power2.out" }, Q(50.88));
+          tl.fromTo('#c10-lab2', { opacity: 0 }, { opacity: 1, duration: 0.25 }, Q(52.24));
+          tl.fromTo('#c10-bar2', { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, Q(52.24));
+          tl.fromTo('#c10-ratio', { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }, Q(52.4));
+          tl.fromTo('#c10-hero', { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, Q(52.64));
+          tl.fromTo('#c10-cta', { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, Q(53.44));
+          tl.fromTo('#c10-mark', { opacity: 0 }, { opacity: 1, duration: 0.35 }, Q(55.5));
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["talking-head-recut"] = tl;
+        })();
+      </script>
+    </div>
+  </body>
+</html>

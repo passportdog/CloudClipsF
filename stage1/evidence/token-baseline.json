@@ -1,0 +1,55 @@
+{
+  "measuredAt": "2026-08-12T00:48:40.031Z",
+  "note": "Deterministic character-based estimate (4 chars/token), not a provider counter — this sprint makes no model calls. Used to compare context shapes, not to bill.",
+  "spikeReported": {
+    "minPerComposition": 70000,
+    "maxPerComposition": 145000
+  },
+  "generation": {
+    "asRun": {
+      "contract": 2032,
+      "transcript": 2090,
+      "references": 1339,
+      "compositionIn": 0,
+      "output": 7023,
+      "total": 12484,
+      "cacheableShare": 0.43743992310157
+    },
+    "withCompactTranscript": {
+      "contract": 2032,
+      "transcript": 640,
+      "references": 1339,
+      "compositionIn": 0,
+      "output": 7023,
+      "total": 11034,
+      "cacheableShare": 0.36351277868406745
+    },
+    "transcriptSavingTokens": 1450
+  },
+  "revision": {
+    "wholeFileRewrite": {
+      "contract": 2032,
+      "transcript": 640,
+      "references": 1339,
+      "compositionIn": 7023,
+      "output": 7023,
+      "total": 18057,
+      "cacheableShare": 0.22212992191393918
+    },
+    "intentsAgainstFragment": {
+      "contract": 224,
+      "transcript": 0,
+      "references": 0,
+      "compositionIn": 217,
+      "output": 33,
+      "total": 474,
+      "cacheableShare": 0.47257383966244726
+    },
+    "reductionFactor": 38.1
+  },
+  "fragmentSizing": {
+    "wholeCompositionTokens": 7023,
+    "oneClipTokens": 217,
+    "clipShareOfComposition": 0.031
+  }
+}

@@ -1,0 +1,169 @@
+[
+  {
+    "step": 1,
+    "name": "open",
+    "projectId": "03857b9094c3ee10",
+    "normalization": {
+      "applied": true,
+      "tweenCount": 108
+    },
+    "elements": 178,
+    "addressableTweens": 108,
+    "digest": "7404822ea98557ed"
+  },
+  {
+    "step": 2,
+    "name": "preview",
+    "previewFrames": 8,
+    "measuredFrames": 48,
+    "footageVisibleFrames": 48,
+    "sourceVideo": "input-video.mp4"
+  },
+  {
+    "step": 3,
+    "name": "save",
+    "compositionBytes": 42330,
+    "historyEntries": 0
+  },
+  {
+    "step": 4,
+    "name": "close",
+    "disposed": true
+  },
+  {
+    "step": 5,
+    "name": "reopen",
+    "elements": 178
+  },
+  {
+    "step": 6,
+    "name": "verify-unchanged",
+    "digestBefore": "7404822ea98557ed",
+    "digestAfter": "7404822ea98557ed",
+    "unchanged": true
+  },
+  {
+    "step": 7,
+    "name": "manual-edit",
+    "mode": "simulated",
+    "simulated": true,
+    "target": "c17-l1",
+    "from": "upload your footage,",
+    "to": "drop your footage in,",
+    "origin": "local"
+  },
+  {
+    "step": 8,
+    "name": "manual-edit-persisted",
+    "text": "drop your footage in,",
+    "persisted": true,
+    "userOriginEntries": 1,
+    "patches": 1
+  },
+  {
+    "step": 9,
+    "name": "agent-revision",
+    "instruction": "make the EDITABLE slam hold 0.4s longer",
+    "refused": false,
+    "problems": [],
+    "ops": [
+      {
+        "type": "setTiming",
+        "target": "hf-is0n"
+      },
+      {
+        "type": "setGsapTween",
+        "animationId": ".card-host[data-card-id=\"card-14\"]-to-47067-visual"
+      }
+    ],
+    "patchPaths": ["/elements/hf-is0n/timing/duration", "/script/gsap"],
+    "origin": "cloudclips:agent",
+    "changedElements": [],
+    "changedTweens": [
+      {
+        "selector": ".card-host[data-card-id=\"card-14\"]",
+        "change": "[{\"duration\":0.3,\"ease\":\"power2.in\",\"opacity\":0},47.06666666666667] → [{\"duration\":0.3,\"ease\":\"power2.in\",\"opacity\":0},47.46666666666667]"
+      }
+    ],
+    "unrelatedContentUntouched": true,
+    "unrelatedMotionUntouched": true,
+    "digestChanged": true
+  },
+  {
+    "step": 10,
+    "name": "agent-revision-persisted",
+    "card14Timing": {
+      "enterAt": 45,
+      "exitAt": 47.75,
+      "labels": []
+    },
+    "agentOriginEntries": 1,
+    "userOriginEntries": 1,
+    "manualEditStillPresent": true
+  },
+  {
+    "step": 11,
+    "name": "export",
+    "path": "/home/user/CloudClipsF/stage1/workspace/loop/run09-export.mp4",
+    "bytes": 24654058,
+    "durationSeconds": 57.1,
+    "renderSeconds": 291
+  },
+  {
+    "step": 12,
+    "name": "preview-export-parity",
+    "frames": [
+      {
+        "at": 2,
+        "psnr": 40.05,
+        "meanAbsDiff": 1.785,
+        "differingPixelPercent": 52.477
+      },
+      {
+        "at": 4.2,
+        "psnr": 35.36,
+        "meanAbsDiff": 2.125,
+        "differingPixelPercent": 97.514
+      },
+      {
+        "at": 13.9,
+        "psnr": 31.69,
+        "meanAbsDiff": 2.191,
+        "differingPixelPercent": 98.014
+      },
+      {
+        "at": 22.9,
+        "psnr": 59.3,
+        "meanAbsDiff": 0.006,
+        "differingPixelPercent": 0.113
+      },
+      {
+        "at": 37,
+        "psnr": 47.68,
+        "meanAbsDiff": 0.032,
+        "differingPixelPercent": 0.455
+      },
+      {
+        "at": 45.5,
+        "psnr": 38.99,
+        "meanAbsDiff": 2.039,
+        "differingPixelPercent": 98.799
+      },
+      {
+        "at": 52.5,
+        "psnr": 39.02,
+        "meanAbsDiff": 0.067,
+        "differingPixelPercent": 0.472
+      },
+      {
+        "at": 56,
+        "psnr": 34.63,
+        "meanAbsDiff": 2.153,
+        "differingPixelPercent": 97.919
+      }
+    ],
+    "worstPsnr": 31.69,
+    "worstDifferingPixelPercent": 98.799,
+    "caveat": "Preview decodes a VP9 proxy of the source; the export decodes the H.264 original. The residual difference on footage-visible frames is codec, not composition — frames where a full-bleed graphic covers the footage compare at 47-59 dB."
+  }
+]

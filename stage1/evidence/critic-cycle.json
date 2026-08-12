@@ -1,0 +1,66 @@
+{
+  "project": "/home/user/CloudClipsF/stage1/workspace/loop/run09",
+  "exceptions": [
+    {
+      "rule": "hero_type_too_small",
+      "reason": "Run 09 flash heroes run 122-176px against a 180px floor; judged 4.5/5 and the style reference. Recorded rather than raised."
+    },
+    {
+      "rule": "caption_type_too_small",
+      "reason": "Run 09 support lines run 36-44px by design; the direction is deliberate and the spike scored it highest."
+    }
+  ],
+  "before": {
+    "errorCount": 0,
+    "warningCount": 3,
+    "excusedCount": 21,
+    "blocksExport": false,
+    "rules": {
+      "footage_contrast_low": 2,
+      "speaker_hidden_too_long": 1
+    }
+  },
+  "after": {
+    "errorCount": 0,
+    "warningCount": 3,
+    "excusedCount": 21,
+    "blocksExport": false,
+    "rules": {
+      "footage_contrast_low": 2,
+      "speaker_hidden_too_long": 1
+    }
+  },
+  "applied": [],
+  "reverted": [],
+  "skipped": [
+    {
+      "rule": "footage_contrast_low",
+      "ref": {
+        "domId": null,
+        "hfId": "hf-i2mw"
+      },
+      "at": 13.95,
+      "message": "\"TIMELINE\" sits at 2.97:1 against the footage (and any scrim over it) behind it at 13.95s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+      "reason": "no deterministic correction — this one needs a human decision"
+    },
+    {
+      "rule": "speaker_hidden_too_long",
+      "ref": {
+        "domId": null
+      },
+      "at": 21.4,
+      "message": "full-bleed graphics cover the footage from 21.40s to 32.00s (10.6s). Past ~8s the viewer loses the speaker and the piece stops feeling like a talking head.",
+      "reason": "no deterministic correction — this one needs a human decision"
+    },
+    {
+      "rule": "footage_contrast_low",
+      "ref": {
+        "domId": "c14-g3",
+        "hfId": "hf-pvaw"
+      },
+      "at": 46.38,
+      "message": "\"LAYER\" sits at 2.85:1 against the footage (and any scrim over it) behind it at 46.38s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+      "reason": "no deterministic correction — this one needs a human decision"
+    }
+  ]
+}

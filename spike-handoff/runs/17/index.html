@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face { font-family: "Inter"; src: url("fonts/Inter-400-latin.woff2") format("woff2"); font-weight: 400; font-display: block; }
+      @font-face { font-family: "Inter"; src: url("fonts/Inter-700-latin.woff2") format("woff2"); font-weight: 700; font-display: block; }
+
+      :root {
+        --gold: #d4af37;
+        --white: #ffffff;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+        background: #000;
+        font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+        font-weight: 400;
+      }
+      #stage { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; }
+
+      .video-wrapper {
+        position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+        overflow: hidden;
+      }
+      .video-wrapper video { width: 100%; height: 100%; object-fit: cover; }
+
+      .card-host { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
+      .card-host .card { position: relative; width: 100%; height: 100%; }
+
+      .glass {
+        background: rgba(255, 255, 255, 0.10);
+        -webkit-backdrop-filter: blur(26px);
+        backdrop-filter: blur(26px);
+        border-radius: 22px;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35), 0 18px 50px rgba(0, 0, 0, 0.22);
+      }
+
+      /* ---------- card-01 : slim glass bar, hook stat ---------- */
+      .card[data-card-id="card-01"] .root {
+        position: absolute; left: 60px; top: 1470px; width: 960px; height: 170px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 22px; padding: 30px 48px;
+        color: var(--white);
+      }
+      .card[data-card-id="card-01"] .line {
+        font-size: 36px; font-weight: 400; letter-spacing: 0.02em; white-space: nowrap;
+        text-shadow: 0 1px 10px rgba(0,0,0,0.25);
+      }
+      .card[data-card-id="card-01"] .line .dot { color: var(--gold); padding: 0 8px; }
+      .card[data-card-id="card-01"] .rule {
+        height: 2px; width: 460px; background: var(--gold);
+        transform-origin: center center; border-radius: 1px;
+      }
+
+      /* ---------- card-02 : CloudClips reveal ---------- */
+      .card[data-card-id="card-02"] .root {
+        position: absolute; left: 90px; top: 1390px; width: 900px; height: 330px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 34px; padding: 40px 40px;
+        color: var(--white); text-align: center;
+      }
+      .card[data-card-id="card-02"] .wordmark {
+        font-size: 72px; font-weight: 400; text-transform: uppercase;
+        letter-spacing: 0.35em; text-indent: 0.35em; color: var(--gold);
+        line-height: 1; white-space: nowrap;
+      }
+      .card[data-card-id="card-02"] .support {
+        font-size: 34px; font-weight: 400; color: var(--white); letter-spacing: 0.01em;
+      }
+
+      /* ---------- card-03 : every layer still yours ---------- */
+      .card[data-card-id="card-03"] .root {
+        position: absolute; left: 90px; top: 1380px; width: 900px; height: 340px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 28px; padding: 44px 48px;
+        color: var(--white); text-align: center;
+      }
+      .card[data-card-id="card-03"] .headline {
+        font-size: 66px; font-weight: 400; letter-spacing: -0.01em; line-height: 1.12;
+        white-space: nowrap;
+      }
+      .card[data-card-id="card-03"] .headline .em { color: var(--gold); }
+      .card[data-card-id="card-03"] .rule {
+        height: 2px; width: 380px; background: var(--gold);
+        transform-origin: center center; border-radius: 1px;
+      }
+      .card[data-card-id="card-03"] .small {
+        font-size: 32px; font-weight: 400; color: rgba(255,255,255,0.92);
+      }
+
+      /* ---------- card-04 : closing panel ---------- */
+      .card[data-card-id="card-04"] .root {
+        position: absolute; left: 70px; top: 1355px; width: 940px; height: 415px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 26px; padding: 40px 48px;
+        color: var(--white); text-align: center;
+      }
+      .card[data-card-id="card-04"] .equation {
+        display: flex; align-items: baseline; gap: 30px; white-space: nowrap;
+        line-height: 1;
+      }
+      .card[data-card-id="card-04"] .old {
+        font-size: 64px; font-weight: 700; color: var(--white); letter-spacing: -0.01em;
+      }
+      .card[data-card-id="card-04"] .arrow {
+        font-size: 54px; font-weight: 400; color: rgba(255,255,255,0.7);
+      }
+      .card[data-card-id="card-04"] .new {
+        font-size: 84px; font-weight: 700; color: var(--gold); letter-spacing: -0.01em;
+      }
+      .card[data-card-id="card-04"] .cta {
+        font-size: 34px; font-weight: 400; color: var(--white);
+      }
+      .card[data-card-id="card-04"] .mark {
+        font-size: 24px; font-weight: 400; text-transform: uppercase;
+        letter-spacing: 0.35em; text-indent: 0.35em; color: rgba(255,255,255,0.75);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage" data-composition-id="talking-head-recut" data-start="0" data-duration="57.1" data-fps="30" data-width="1080" data-height="1920">
+      <div class="video-wrapper" id="video-wrap">
+        <video id="bg-video" src="input-video.mp4" muted playsinline data-start="0" data-duration="57.1" data-track-index="1"></video>
+      </div>
+      <audio id="source-audio" src="input-video.mp4" data-start="0" data-duration="57.1" data-track-index="10" data-volume="1"></audio>
+
+      <!-- card-01 : 3.8 - 6.8 hook bar -->
+      <div class="card-host clip" data-card-id="card-01" data-start="3.8" data-duration="3.0" data-track-index="2">
+        <div class="card" data-card-id="card-01">
+          <div class="root glass">
+            <div class="line" id="c1-line">six hours <span class="dot">&middot;</span> five tools &mdash; every single time</div>
+            <div class="rule" id="c1-rule"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- card-02 : 15.16 - 19.9 CloudClips reveal -->
+      <div class="card-host clip" data-card-id="card-02" data-start="15.16" data-duration="4.74" data-track-index="2">
+        <div class="card" data-card-id="card-02">
+          <div class="root glass">
+            <div class="wordmark" id="c2-wordmark">CloudClips</div>
+            <div class="support" id="c2-support">upload raw footage. that&rsquo;s it.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- card-03 : 43.1 - 50.6 every layer still yours -->
+      <div class="card-host clip" data-card-id="card-03" data-start="43.1" data-duration="7.5" data-track-index="2">
+        <div class="card" data-card-id="card-03">
+          <div class="root glass">
+            <div class="headline" id="c3-headline">every layer &mdash; <span class="em">still yours.</span></div>
+            <div class="rule" id="c3-rule"></div>
+            <div class="small" id="c3-small">change it, or just ask.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- card-04 : 50.9 - 56.8 closing panel -->
+      <div class="card-host clip" data-card-id="card-04" data-start="50.9" data-duration="5.9" data-track-index="2">
+        <div class="card" data-card-id="card-04">
+          <div class="root glass">
+            <div class="equation">
+              <span class="old" id="c4-old">6 hours</span>
+              <span class="arrow" id="c4-arrow">&rarr;</span>
+              <span class="new" id="c4-new">6 minutes</span>
+            </div>
+            <div class="cta" id="c4-cta">get your edit back.</div>
+            <div class="mark" id="c4-mark">CloudClips</div>
+          </div>
+        </div>
+      </div>
+
+      <script src="vendor/gsap.min.js"></script>
+      <script>
+        (function () {
+          const tl = window.gsap.timeline({ paused: true });
+          const Q = (t) => Math.round(t * 30) / 30;
+
+          /* silk enter: 0.5s opacity + 6px y drift; silk exit: 0.4s fade */
+          function silkIn(sel, t) {
+            tl.fromTo(sel, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, Q(t));
+          }
+          function silkOut(sel, t) {
+            tl.to(sel, { opacity: 0, duration: 0.4, ease: "power1.in" }, Q(t));
+          }
+
+          /* ---- card-01 : 3.8 - 6.8, "six" at 3.84, rule on "make." 6.32 ---- */
+          silkIn('.card-host[data-card-id="card-01"]', 3.84);
+          tl.fromTo('#c1-rule', { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power1.inOut" }, Q(6.32));
+          silkOut('.card-host[data-card-id="card-01"]', 6.4);
+
+          /* ---- card-02 : 15.16 - 19.9, wordmark ~15.44 "built", support 17.68 "upload" ---- */
+          silkIn('.card-host[data-card-id="card-02"]', 15.2);
+          tl.fromTo('#c2-wordmark', { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, Q(15.44));
+          tl.fromTo('#c2-support', { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, Q(17.68));
+          silkOut('.card-host[data-card-id="card-02"]', 19.5);
+
+          /* ---- card-03 : 43.1 - 50.6, headline 43.12 "It's", rule 45.44 "layer", small 47.36 "You" ---- */
+          silkIn('.card-host[data-card-id="card-03"]', 43.12);
+          tl.fromTo('#c3-rule', { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power1.inOut" }, Q(45.44));
+          tl.fromTo('#c3-small', { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, Q(47.36));
+          silkOut('.card-host[data-card-id="card-03"]', 50.2);
+
+          /* ---- card-04 : 50.9 - 56.8, numbers 50.9 "Six", cta 53.44 "Upload", mark 55.5 ---- */
+          silkIn('.card-host[data-card-id="card-04"]', 50.9);
+          tl.fromTo('#c4-old', { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, Q(50.9));
+          tl.fromTo('#c4-arrow', { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.out" }, Q(51.76));
+          tl.fromTo('#c4-new', { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, Q(52.24));
+          tl.fromTo('#c4-cta', { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, Q(53.44));
+          tl.fromTo('#c4-mark', { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.out" }, Q(55.5));
+          silkOut('.card-host[data-card-id="card-04"]', 56.4);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["talking-head-recut"] = tl;
+        })();
+      </script>
+    </div>
+  </body>
+</html>

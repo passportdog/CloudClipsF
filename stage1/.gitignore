@@ -1,0 +1,9 @@
+# Working artifacts: reconstructed project dirs, renders, frame caches, the VP9
+# preview proxy. All of it is reproducible from spike-handoff/ plus the scripts
+# in packages/cloudclips/scripts/, and it is ~200 MB of binaries.
+workspace/
+
+# Evidence is committed — it is the sprint's record — except the preview PNGs,
+# which are large and regenerate with the loop.
+evidence/loop/preview-before/
+evidence/loop/preview-final/

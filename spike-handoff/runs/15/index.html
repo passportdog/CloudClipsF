@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face { font-family: "Inter"; src: url("fonts/Inter-400-latin.woff2") format("woff2"); font-weight: 400; font-display: block; }
+      @font-face { font-family: "Inter"; src: url("fonts/Inter-700-latin.woff2") format("woff2"); font-weight: 700; font-display: block; }
+
+      :root {
+        --panel: #16181d;
+        --panel2: #1c1f26;
+        --line: rgba(255,255,255,.09);
+        --text: #e7e9ee;
+        --muted: #8b93a3;
+        --blue: #5b8cff;
+        --green: #34d399;
+        --red: #f87171;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+        background: #000;
+        font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+      }
+      #stage { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; }
+
+      .video-wrapper { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+      .video-wrapper video { width: 100%; height: 100%; object-fit: cover; }
+
+      .card-host { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; overflow: hidden; }
+      .card-host .card { position: relative; width: 100%; height: 100%; overflow: hidden; }
+
+      /* ---------- shared panel furniture (scoped per card) ---------- */
+      .card[data-card-id="card-01"] .panel, .card[data-card-id="card-02"] .panel,
+      .card[data-card-id="card-04"] .panel, .card[data-card-id="card-05"] .panel,
+      .card[data-card-id="card-06"] .panel, .card[data-card-id="card-07"] .panel,
+      .card[data-card-id="card-08"] .panel, .card[data-card-id="card-09"] .panel {
+        position: absolute; left: 40px; width: 1000px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: 0 18px 50px rgba(0,0,0,.5);
+        color: var(--text);
+        overflow: hidden;
+      }
+      .card[data-card-id="card-01"] .chrome, .card[data-card-id="card-02"] .chrome,
+      .card[data-card-id="card-03"] .chrome, .card[data-card-id="card-04"] .chrome,
+      .card[data-card-id="card-05"] .chrome, .card[data-card-id="card-06"] .chrome,
+      .card[data-card-id="card-07"] .chrome, .card[data-card-id="card-08"] .chrome,
+      .card[data-card-id="card-09"] .chrome {
+        display: flex; align-items: center; gap: 10px;
+        padding: 18px 24px 14px 24px;
+        border-bottom: 1px solid var(--line);
+      }
+      .card[data-card-id="card-01"] .dot, .card[data-card-id="card-02"] .dot,
+      .card[data-card-id="card-03"] .dot, .card[data-card-id="card-04"] .dot,
+      .card[data-card-id="card-05"] .dot, .card[data-card-id="card-06"] .dot,
+      .card[data-card-id="card-07"] .dot, .card[data-card-id="card-08"] .dot,
+      .card[data-card-id="card-09"] .dot { width: 13px; height: 13px; border-radius: 50%; }
+      .card[data-card-id="card-01"] .dot.r, .card[data-card-id="card-02"] .dot.r, .card[data-card-id="card-03"] .dot.r, .card[data-card-id="card-04"] .dot.r, .card[data-card-id="card-05"] .dot.r, .card[data-card-id="card-06"] .dot.r, .card[data-card-id="card-07"] .dot.r, .card[data-card-id="card-08"] .dot.r, .card[data-card-id="card-09"] .dot.r { background: #ff5f57; }
+      .card[data-card-id="card-01"] .dot.y, .card[data-card-id="card-02"] .dot.y, .card[data-card-id="card-03"] .dot.y, .card[data-card-id="card-04"] .dot.y, .card[data-card-id="card-05"] .dot.y, .card[data-card-id="card-06"] .dot.y, .card[data-card-id="card-07"] .dot.y, .card[data-card-id="card-08"] .dot.y, .card[data-card-id="card-09"] .dot.y { background: #febc2e; }
+      .card[data-card-id="card-01"] .dot.g, .card[data-card-id="card-02"] .dot.g, .card[data-card-id="card-03"] .dot.g, .card[data-card-id="card-04"] .dot.g, .card[data-card-id="card-05"] .dot.g, .card[data-card-id="card-06"] .dot.g, .card[data-card-id="card-07"] .dot.g, .card[data-card-id="card-08"] .dot.g, .card[data-card-id="card-09"] .dot.g { background: #28c840; }
+      .card[data-card-id="card-01"] .wintitle, .card[data-card-id="card-02"] .wintitle,
+      .card[data-card-id="card-03"] .wintitle, .card[data-card-id="card-04"] .wintitle,
+      .card[data-card-id="card-05"] .wintitle, .card[data-card-id="card-06"] .wintitle,
+      .card[data-card-id="card-07"] .wintitle, .card[data-card-id="card-08"] .wintitle,
+      .card[data-card-id="card-09"] .wintitle {
+        margin-left: 12px; font-size: 25px; font-weight: 700; letter-spacing: .08em;
+        text-transform: uppercase; color: var(--muted);
+      }
+
+      /* ---------- card-01 / card-02 : "your workflow" ---------- */
+      .card[data-card-id="card-01"] .panel, .card[data-card-id="card-02"] .panel { top: 1240px; height: 520px; }
+      .card[data-card-id="card-01"] .tabs, .card[data-card-id="card-02"] .tabs {
+        display: flex; gap: 12px; padding: 26px 24px 0 24px;
+      }
+      .card[data-card-id="card-01"] .tab, .card[data-card-id="card-02"] .tab {
+        font-size: 25px; font-weight: 700; color: var(--muted);
+        background: var(--panel2); border: 1px solid var(--line); border-radius: 10px;
+        padding: 16px 18px; white-space: nowrap;
+      }
+      .card[data-card-id="card-02"] .tab.hope { position: relative; }
+      .card[data-card-id="card-01"] .counterwrap, .card[data-card-id="card-02"] .counterwrap {
+        padding: 44px 24px 0 24px; display: flex; flex-direction: column; gap: 10px;
+      }
+      .card[data-card-id="card-01"] .counterlabel, .card[data-card-id="card-02"] .counterlabel {
+        font-size: 24px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+      }
+      .card[data-card-id="card-01"] .counter, .card[data-card-id="card-02"] .counter {
+        font-size: 128px; font-weight: 700; line-height: 1; letter-spacing: -0.01em;
+        font-variant-numeric: tabular-nums; color: var(--text);
+      }
+      .card[data-card-id="card-01"] .counter .unit, .card[data-card-id="card-02"] .counter .unit {
+        font-size: 30px; color: var(--muted); font-weight: 400; margin-left: 14px; letter-spacing: 0;
+      }
+      .card[data-card-id="card-02"] .badge {
+        position: absolute; top: 14px; right: 22px;
+        background: rgba(248,113,113,.14); color: var(--red);
+        border: 1px solid rgba(248,113,113,.5); border-radius: 999px;
+        font-size: 25px; font-weight: 700; padding: 10px 22px;
+        opacity: 0;
+      }
+
+      /* ---------- card-03 : center app window ---------- */
+      .card[data-card-id="card-03"] .root { position: absolute; inset: 0; }
+      .card[data-card-id="card-03"] .scrim { position: absolute; inset: 0; background: rgba(6,8,11,.45); }
+      .card[data-card-id="card-03"] .appwin {
+        position: absolute; left: 130px; top: 560px; width: 820px; height: 760px;
+        background: var(--panel); border: 1px solid var(--line); border-radius: 18px;
+        box-shadow: 0 30px 90px rgba(0,0,0,.65); color: var(--text); overflow: hidden;
+      }
+      .card[data-card-id="card-03"] .logo-row {
+        display: flex; align-items: center; gap: 20px; padding: 40px 40px 8px 40px;
+      }
+      .card[data-card-id="card-03"] .logomark {
+        width: 76px; height: 76px; border-radius: 20px;
+        background: linear-gradient(135deg, var(--blue), #3b63d6);
+        display: flex; align-items: center; justify-content: center;
+        font-size: 34px; font-weight: 700; color: #fff; letter-spacing: -.02em;
+      }
+      .card[data-card-id="card-03"] .logoname { font-size: 44px; font-weight: 700; }
+      .card[data-card-id="card-03"] .logoname span { color: var(--blue); }
+      .card[data-card-id="card-03"] .dropzone {
+        margin: 30px 40px 0 40px; height: 420px;
+        border: 3px dashed rgba(91,140,255,.55); border-radius: 16px;
+        background: rgba(91,140,255,.06);
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+      }
+      .card[data-card-id="card-03"] .drop-icon {
+        width: 90px; height: 90px; border-radius: 50%;
+        background: rgba(91,140,255,.16); border: 1px solid rgba(91,140,255,.4);
+        display: flex; align-items: center; justify-content: center;
+        font-size: 44px; color: var(--blue); font-weight: 700;
+      }
+      .card[data-card-id="card-03"] .drop-text { font-size: 42px; font-weight: 700; }
+      .card[data-card-id="card-03"] .drop-sub { font-size: 26px; color: var(--muted); }
+
+      /* ---------- card-04 : upload lower panel ---------- */
+      .card[data-card-id="card-04"] .panel { top: 1240px; height: 520px; }
+      .card[data-card-id="card-04"] .dropzone {
+        margin: 24px 24px 0 24px; height: 250px; position: relative;
+        border: 3px dashed rgba(91,140,255,.55); border-radius: 14px;
+        background: rgba(91,140,255,.06);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .card[data-card-id="card-04"] .filechip {
+        display: flex; align-items: center; gap: 18px;
+        background: var(--panel2); border: 1px solid var(--line); border-radius: 12px;
+        padding: 20px 28px; opacity: 0;
+      }
+      .card[data-card-id="card-04"] .fileicon {
+        width: 52px; height: 52px; border-radius: 10px; background: rgba(91,140,255,.18);
+        color: var(--blue); font-size: 22px; font-weight: 700;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .card[data-card-id="card-04"] .filename { font-size: 33px; font-weight: 700; }
+      .card[data-card-id="card-04"] .filesize { font-size: 24px; color: var(--muted); }
+      .card[data-card-id="card-04"] .progresswrap { margin: 28px 24px 0 24px; }
+      .card[data-card-id="card-04"] .progressbar {
+        height: 16px; border-radius: 999px; background: var(--panel2);
+        border: 1px solid var(--line); overflow: hidden;
+      }
+      .card[data-card-id="card-04"] .progressfill {
+        height: 100%; width: 100%; border-radius: 999px;
+        background: linear-gradient(90deg, var(--blue), #7da5ff);
+      }
+      .card[data-card-id="card-04"] .uploadstatus {
+        margin: 24px 24px 0 24px; font-size: 37px; font-weight: 700; color: var(--green); opacity: 0;
+      }
+      .card[data-card-id="card-04"] .uploadstatus .dash { color: var(--muted); font-weight: 400; }
+
+      /* ---------- card-05 : analysis panel ---------- */
+      .card[data-card-id="card-05"] .panel { top: 1210px; height: 570px; }
+      .card[data-card-id="card-05"] .wavewrap {
+        position: relative; margin: 28px 24px 0 24px; height: 190px;
+        background: var(--panel2); border: 1px solid var(--line); border-radius: 12px;
+        overflow: hidden;
+      }
+      .card[data-card-id="card-05"] .wavebars {
+        position: absolute; left: 14px; top: 0; height: 150px; width: 924px;
+        display: flex; align-items: center; gap: 5px;
+      }
+      .card[data-card-id="card-05"] .wbar { width: 11px; border-radius: 4px; background: rgba(91,140,255,.65); }
+      .card[data-card-id="card-05"] .tickrow {
+        position: absolute; left: 14px; top: 158px; width: 924px; height: 20px;
+      }
+      .card[data-card-id="card-05"] .wtick {
+        position: absolute; top: 0; width: 4px; height: 14px; border-radius: 2px; background: var(--muted); opacity: .6;
+      }
+      .card[data-card-id="card-05"] .playhead {
+        position: absolute; left: 14px; top: 8px; width: 4px; height: 174px;
+        background: #fff; border-radius: 2px; box-shadow: 0 0 14px rgba(255,255,255,.7);
+      }
+      .card[data-card-id="card-05"] .chiprow { display: flex; gap: 16px; padding: 30px 24px 0 24px; }
+      .card[data-card-id="card-05"] .achip {
+        font-size: 29px; font-weight: 700; padding: 16px 24px; border-radius: 999px;
+        background: rgba(52,211,153,.12); color: var(--green);
+        border: 1px solid rgba(52,211,153,.45); white-space: nowrap; opacity: 0;
+      }
+      .card[data-card-id="card-05"] .achip.map {
+        background: rgba(91,140,255,.12); color: var(--blue); border-color: rgba(91,140,255,.5);
+      }
+
+      /* ---------- card-06 / card-07 : scene plan ---------- */
+      .card[data-card-id="card-06"] .panel, .card[data-card-id="card-07"] .panel { top: 1260px; height: 500px; }
+      .card[data-card-id="card-06"] .scenes, .card[data-card-id="card-07"] .scenes {
+        display: flex; flex-direction: column; gap: 16px; padding: 24px;
+      }
+      .card[data-card-id="card-06"] .scene, .card[data-card-id="card-07"] .scene {
+        display: flex; align-items: center; gap: 20px;
+        background: var(--panel2); border: 1px solid var(--line); border-radius: 12px;
+        padding: 20px 24px; opacity: 0;
+      }
+      .card[data-card-id="card-07"] .scene.stay { opacity: 1; }
+      .card[data-card-id="card-06"] .stype, .card[data-card-id="card-07"] .stype {
+        font-size: 27px; font-weight: 700; color: var(--blue);
+        background: rgba(91,140,255,.12); border: 1px solid rgba(91,140,255,.45);
+        border-radius: 8px; padding: 8px 16px; white-space: nowrap;
+      }
+      .card[data-card-id="card-07"] .scene.human .stype {
+        color: var(--muted); background: rgba(139,147,163,.1); border-color: rgba(139,147,163,.4);
+      }
+      .card[data-card-id="card-06"] .sname, .card[data-card-id="card-07"] .sname { font-size: 32px; font-weight: 700; flex: 1; }
+      .card[data-card-id="card-06"] .stag, .card[data-card-id="card-07"] .stag {
+        font-size: 23px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+        color: var(--green); background: rgba(52,211,153,.1);
+        border: 1px solid rgba(52,211,153,.4); border-radius: 999px; padding: 8px 18px; white-space: nowrap;
+      }
+
+      /* ---------- card-08 : render queue ---------- */
+      .card[data-card-id="card-08"] .panel { top: 1260px; height: 500px; }
+      .card[data-card-id="card-08"] .rows { display: flex; flex-direction: column; padding: 10px 24px 0 24px; }
+      .card[data-card-id="card-08"] .row {
+        display: flex; align-items: center; gap: 20px; padding: 16px 8px;
+        border-bottom: 1px solid var(--line); font-size: 33px; font-weight: 700;
+      }
+      .card[data-card-id="card-08"] .row .mark { position: relative; width: 44px; height: 44px; }
+      .card[data-card-id="card-08"] .row .pend {
+        position: absolute; inset: 0; border-radius: 50%;
+        border: 3px solid var(--muted); border-top-color: transparent; opacity: .7;
+      }
+      .card[data-card-id="card-08"] .row .done {
+        position: absolute; inset: 0; border-radius: 50%; background: var(--green);
+        color: #06281c; font-size: 27px; display: flex; align-items: center; justify-content: center;
+        opacity: 0;
+      }
+      .card[data-card-id="card-08"] .row .rlabel { flex: 1; }
+      .card[data-card-id="card-08"] .row .rpct { font-size: 25px; color: var(--muted); font-weight: 400; }
+      .card[data-card-id="card-08"] .exportbar {
+        margin: 22px 24px 0 24px; border-radius: 12px; padding: 18px 24px;
+        background: rgba(52,211,153,.12); border: 1px solid rgba(52,211,153,.5);
+        color: var(--green); font-size: 34px; font-weight: 700; text-align: center; opacity: 0;
+      }
+
+      /* ---------- card-09 : editor view ---------- */
+      .card[data-card-id="card-09"] .panel { top: 1200px; height: 580px; }
+      .card[data-card-id="card-09"] .tlwrap {
+        position: relative; margin: 24px 24px 0 24px; height: 200px;
+        background: var(--panel2); border: 1px solid var(--line); border-radius: 12px;
+      }
+      .card[data-card-id="card-09"] .ruler {
+        display: flex; justify-content: space-between; padding: 12px 18px 0 18px;
+        font-size: 20px; color: var(--muted); font-variant-numeric: tabular-nums;
+      }
+      .card[data-card-id="card-09"] .blocks {
+        position: absolute; left: 18px; top: 52px; width: 916px; height: 110px;
+        display: flex; gap: 10px;
+      }
+      .card[data-card-id="card-09"] .block {
+        height: 110px; border-radius: 10px; display: flex; align-items: flex-end;
+        padding: 10px 14px; font-size: 24px; font-weight: 700; color: rgba(255,255,255,.92);
+      }
+      .card[data-card-id="card-09"] .b1 { width: 150px; background: #3b63d6; }
+      .card[data-card-id="card-09"] .b2 { width: 210px; background: var(--blue); border: 2px solid #cfe0ff; }
+      .card[data-card-id="card-09"] .b3 { width: 170px; background: #2ba57e; }
+      .card[data-card-id="card-09"] .b4 { width: 200px; background: #3f4757; }
+      .card[data-card-id="card-09"] .b5 { width: 156px; background: #7da5ff; color: #10131a; }
+      .card[data-card-id="card-09"] .tl-playhead {
+        position: absolute; left: 250px; top: 40px; width: 4px; height: 136px;
+        background: #fff; border-radius: 2px; box-shadow: 0 0 12px rgba(255,255,255,.6);
+      }
+      .card[data-card-id="card-09"] .chatrow {
+        display: flex; gap: 16px; margin: 26px 24px 0 24px; align-items: stretch;
+      }
+      .card[data-card-id="card-09"] .chatbox {
+        flex: 1; background: var(--panel2); border: 1px solid var(--line); border-radius: 12px;
+        padding: 22px 24px; font-size: 33px; color: var(--text); display: flex; align-items: center;
+      }
+      .card[data-card-id="card-09"] .chatph { color: var(--muted); position: absolute; }
+      .card[data-card-id="card-09"] .chattext { position: relative; }
+      .card[data-card-id="card-09"] .chattext .ch { opacity: 0; }
+      .card[data-card-id="card-09"] .sendbtn {
+        width: 86px; border-radius: 12px; background: var(--blue); color: #fff;
+        display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 700;
+      }
+      .card[data-card-id="card-09"] .hint {
+        margin: 20px 24px 0 24px; font-size: 25px; color: var(--muted);
+      }
+      .card[data-card-id="card-09"] .hint b { color: var(--text); }
+      .card[data-card-id="card-09"] .cursor {
+        position: absolute; left: 700px; top: 350px; width: 44px; height: 44px; opacity: 0;
+        filter: drop-shadow(0 4px 8px rgba(0,0,0,.6));
+      }
+
+      /* ---------- card-10 : fullscreen close ---------- */
+      .card[data-card-id="card-10"] .root {
+        position: absolute; inset: 0; background: #0d0f13;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 44px;
+        color: var(--text);
+      }
+      .card[data-card-id="card-10"] .closekicker {
+        font-size: 27px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--muted);
+      }
+      .card[data-card-id="card-10"] .bigtimer {
+        font-size: 188px; font-weight: 700; line-height: 1; letter-spacing: -.02em;
+        font-variant-numeric: tabular-nums; color: var(--text);
+      }
+      .card[data-card-id="card-10"] .bigtimer.done-color { color: var(--green); }
+      .card[data-card-id="card-10"] .timersub {
+        font-size: 34px; color: var(--muted); font-variant-numeric: tabular-nums;
+      }
+      .card[data-card-id="card-10"] .timersub b { color: var(--green); }
+      .card[data-card-id="card-10"] .cta {
+        margin-top: 26px; background: var(--blue); color: #fff; border-radius: 16px;
+        font-size: 40px; font-weight: 700; padding: 32px 52px;
+        box-shadow: 0 14px 40px rgba(91,140,255,.4); opacity: 0;
+      }
+      .card[data-card-id="card-10"] .wordmark {
+        position: absolute; bottom: 120px; left: 0; width: 100%;
+        text-align: center; font-size: 30px; font-weight: 700; color: var(--muted); opacity: 0;
+      }
+      .card[data-card-id="card-10"] .wordmark span { color: var(--blue); }
+    </style>
+  </head>
+  <body>
+    <div id="stage" data-composition-id="talking-head-recut" data-start="0" data-duration="57.1" data-fps="30" data-width="1080" data-height="1920">
+
+      <div class="video-wrapper" id="video-wrap">
+        <video id="bg-video" src="input-video.mp4" muted playsinline data-start="0" data-duration="57.1" data-track-index="1"></video>
+      </div>
+      <audio id="source-audio" src="input-video.mp4" data-start="0" data-duration="57.1" data-track-index="10" data-volume="1"></audio>
+
+      <!-- card-01 : your workflow, counter ticks to 6:00:00 -->
+      <div class="card-host clip" data-card-id="card-01" data-start="0.9" data-duration="5.7" data-track-index="2">
+        <div class="card" data-card-id="card-01">
+          <div class="root">
+            <div class="panel" id="c1-panel">
+              <div class="chrome"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><div class="wintitle">Your workflow</div></div>
+              <div class="tabs">
+                <div class="tab">Transcribe.app</div>
+                <div class="tab">Cut.pro</div>
+                <div class="tab">Design.io</div>
+                <div class="tab">Timeline.app</div>
+                <div class="tab">Hope&trade;</div>
+              </div>
+              <div class="counterwrap">
+                <div class="counterlabel">Time elapsed per video</div>
+                <div class="counter"><span id="c1-count">0:00:00</span><span class="unit">hrs</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- card-02 : tabs highlight, badge, wobble -->
+      <div class="card-host clip" data-card-id="card-02" data-start="6.9" data-duration="8.1" data-track-index="2">
+        <div class="card" data-card-id="card-02">
+          <div class="root">
+            <div class="panel" id="c2-panel">
+              <div class="chrome"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><div class="wintitle">Your workflow</div></div>
+              <div class="badge" id="c2-badge">6h elapsed</div>
+              <div class="tabs">
+                <div class="tab" id="c2-tab1">Transcribe.app</div>
+                <div class="tab" id="c2-tab2">Cut.pro</div>
+                <div class="tab" id="c2-tab3">Design.io</div>
+                <div class="tab" id="c2-tab4">Timeline.app</div>
+                <div class="tab hope" id="c2-tab5">Hope&trade;</div>
+              </div>
+              <div class="counterwrap">
+                <div class="counterlabel">Time elapsed per video</div>
+                <div class="counter"><span id="c2-count">6:00:00</span><span class="unit">hrs</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- card-03 : CloudClips window opens center -->
+      <div class="card-host clip" data-card-id="card-03" data-start="15.16" data-duration="2.24" data-track-index="2">
+        <div class="card" data-card-id="card-03">
+          <div class="root">
+            <div class="scrim" id="c3-scrim"></div>
+            <div class="appwin" id="c3-win">
+              <div class="chrome"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><div class="wintitle">CloudClips</div></div>
+              <div class="logo-row">
+                <div class="logomark">CC</div>
+                <div class="logoname">Cloud<span>Clips</span></div>
+              </div>
+              <div class="dropzone">
+                <div class="drop-icon">&#8593;</div>
+                <div class="drop-text">Drop raw footage</div>
+                <div class="drop-sub">.mp4 &middot; .mov &middot; any length</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- card-04 : file drops in, uploads -->
+      <div class="card-host clip" data-card-id="card-04" data-start="17.6" data-duration="2.4" data-track-index="2">
+        <div class="card" data-card-id="card-04">
+          <div class="root">
+            <div class="panel" id="c4-panel">
+              <div class="chrome"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><div class="wintitle">CloudClips &middot; Upload</div></div>
+              <div class="dropzone">
+                <div class="filechip" id="c4-chip">
+                  <div class="fileicon">MP4</div>
+                  <div class="filename">raw_take_03.mp4</div>
+                  <div class="filesize">1.2 GB</div>
+                </div>
+              </div>
+              <div class="progresswrap">
+                <div class="progressbar"><div class="progressfill" id="c4-fill"></div></div>
+              </div>
+              <div class="uploadstatus" id="c4-status">Uploaded &#10003; <span class="dash">&mdash; that's it</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- card-05 : analysis, waveform + chips -->
+      <div class="card-host clip" data-card-id="card-05" data-start="20.9" data-duration="6.3" data-track-index="2">
+        <div class="card" data-card-id="card-05">
+          <div class="root">
+            <div class="panel" id="c5-panel">
+              <div class="chrome"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><div class="wintitle">Analyzing &middot; raw_take_03.mp4</div></div>
+              <div class="wavewrap">
+                <div class="wavebars" id="c5-bars"></div>
+                <div class="tickrow" id="c5-ticks"></div>
+                <div class="playhead" id="c5-playhead"></div>
+              </div>
+              <div class="chiprow">
+                <div class="achip" id="c5-chip1">152 words &#10003;</div>
+                <div class="achip" id="c5-chip2">14 pauses &#10003;</div>
+                <div class="achip map" id="c5-chip3">moment map ready</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- card-06 : scene plan, two auto blocks -->
+      <div class="card-host clip" data-card-id="card-06" data-start="27.4" data-duration="3.6" data-track-index="2">
+        <div class="card" data-card-id="card-06">
+          <div class="root">
+            <div class="panel" id="c6-panel">
+              <div class="chrome"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><div class="wintitle">Scene plan</div></div>
+              <div class="scenes">
+                <div class="scene" id="c6-s1">
+                  <div class="stype">[card]</div>
+                  <div class="sname">6h stat</div>
+                  <div class="stag">auto</div>
+                </div>
+                <div class="scene" id="c6-s2">
+                  <div class="stype">[diagram]</div>
+                  <div class="sname">before / after</div>
+                  <div class="stag">auto</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- card-07 : third block, then minimizes itself -->
+      <div class="card-host clip" data-card-id="card-07" data-start="31.1" data-duration="2.5" data-track-index="2">
+        <div class="card" data-card-id="card-07">
+          <div class="root" id="c7-root">
+            <div class="panel" id="c7-panel">
+              <div class="chrome"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><div class="wintitle">Scene plan</div></div>
+              <div class="scenes">
+                <div class="scene stay">
+                  <div class="stype">[card]</div>
+                  <div class="sname">6h stat</div>
+                  <div class="stag">auto</div>
+                </div>
+                <div class="scene stay">
+                  <div class="stype">[diagram]</div>
+                  <div class="sname">before / after</div>
+                  <div class="stag">auto</div>
+                </div>
+                <div class="scene human" id="c7-s3">
+                  <div class="stype">[nothing]</div>
+                  <div class="sname">you talking</div>
+                  <div class="stag">auto &middot; left alone</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- card-08 : render queue -->
+      <div class="card-host clip" data-card-id="card-08" data-start="37.5" data-duration="3.7" data-track-index="2">
+        <div class="card" data-card-id="card-08">
+          <div class="root">
+            <div class="panel" id="c8-panel">
+              <div class="chrome"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><div class="wintitle">Building your edit</div></div>
+              <div class="rows">
+                <div class="row"><div class="mark"><div class="pend"></div><div class="done" id="c8-d1">&#10003;</div></div><div class="rlabel">Captions</div><div class="rpct">word-synced</div></div>
+                <div class="row"><div class="mark"><div class="pend"></div><div class="done" id="c8-d2">&#10003;</div></div><div class="rlabel">Graphics</div><div class="rpct">6 scenes</div></div>
+                <div class="row"><div class="mark"><div class="pend"></div><div class="done" id="c8-d3">&#10003;</div></div><div class="rlabel">Timing</div><div class="rpct">beat-matched</div></div>
+                <div class="row"><div class="mark"><div class="pend"></div><div class="done" id="c8-d4">&#10003;</div></div><div class="rlabel">Sound</div><div class="rpct">ducked &amp; leveled</div></div>
+              </div>
+              <div class="exportbar" id="c8-export">Export ready</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- card-09 : editor view, drag + chat -->
+      <div class="card-host clip" data-card-id="card-09" data-start="43.1" data-duration="7.5" data-track-index="2">
+        <div class="card" data-card-id="card-09">
+          <div class="root">
+            <div class="panel" id="c9-panel">
+              <div class="chrome"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><div class="wintitle">Editor &middot; project.ccl</div></div>
+              <div class="tlwrap">
+                <div class="ruler"><span>0:00</span><span>0:01</span><span>0:02</span><span>0:03</span><span>0:04</span><span>0:06</span></div>
+                <div class="blocks">
+                  <div class="block b1">1</div>
+                  <div class="block b2" id="c9-b2">2</div>
+                  <div class="block b3">3</div>
+                  <div class="block b4">4</div>
+                  <div class="block b5">5</div>
+                </div>
+                <div class="tl-playhead" id="c9-playhead"></div>
+              </div>
+              <div class="hint">Every layer is still editable &mdash; <b>drag it, or ask.</b></div>
+              <div class="chatrow">
+                <div class="chatbox">
+                  <span class="chatph" id="c9-ph">Ask CloudClips&hellip;</span>
+                  <span class="chattext" id="c9-chattext">make scene 2 a diagram</span>
+                </div>
+                <div class="sendbtn" id="c9-send">&#8593;</div>
+              </div>
+              <svg class="cursor" id="c9-cursor" viewBox="0 0 24 24"><path d="M4 2 L4 20 L9 15.5 L12.5 22 L15.5 20.5 L12 14 L19 13.5 Z" fill="#ffffff" stroke="#10131a" stroke-width="1.4"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- card-10 : fullscreen close -->
+      <div class="card-host clip" data-card-id="card-10" data-start="50.9" data-duration="5.7" data-track-index="2">
+        <div class="card" data-card-id="card-10">
+          <div class="root">
+            <div class="closekicker">Render time</div>
+            <div class="bigtimer" id="c10-timer">6:00:00</div>
+            <div class="timersub">6:00:00 &rarr; <b>0:06:00</b></div>
+            <div class="cta" id="c10-cta">Upload footage &mdash; get your edit back</div>
+            <div class="wordmark" id="c10-mark">Cloud<span>Clips</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <script src="vendor/gsap.min.js"></script>
+    <script>
+      (function () {
+        var q = function (t) { return Math.round(t * 30) / 30; };
+        var fmt = function (v) {
+          v = Math.max(0, Math.round(v));
+          var h = Math.floor(v / 3600);
+          var m = Math.floor((v % 3600) / 60);
+          var s = v % 60;
+          return h + ":" + (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+        };
+
+        /* --- deterministic waveform + word ticks for card-05 --- */
+        var barsEl = document.getElementById("c5-bars");
+        var i, b;
+        for (i = 0; i < 56; i++) {
+          b = document.createElement("div");
+          b.className = "wbar";
+          var h = 20 + Math.abs(Math.sin(i * 0.83)) * 92 + (i % 4) * 8;
+          b.style.height = Math.round(h) + "px";
+          barsEl.appendChild(b);
+        }
+        var ticksEl = document.getElementById("c5-ticks");
+        for (i = 0; i < 26; i++) {
+          var t = document.createElement("div");
+          t.className = "wtick";
+          t.style.left = Math.round(8 + i * 35 + Math.abs(Math.sin(i * 1.7)) * 14) + "px";
+          ticksEl.appendChild(t);
+        }
+
+        /* --- split chat text into chars for card-09 typing --- */
+        var chatEl = document.getElementById("c9-chattext");
+        var chatStr = chatEl.textContent;
+        chatEl.textContent = "";
+        for (i = 0; i < chatStr.length; i++) {
+          var sp = document.createElement("span");
+          sp.className = "ch";
+          sp.textContent = chatStr[i] === " " ? " " : chatStr[i];
+          chatEl.appendChild(sp);
+        }
+
+        var tl = gsap.timeline({ paused: true });
+
+        var host = function (id) { return '.card-host[data-card-id="' + id + '"]'; };
+        var enterPanel = function (id, t, sel) {
+          tl.fromTo(host(id), { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, q(t));
+          tl.fromTo(sel, { scale: 0.96, y: 14 }, { scale: 1, y: 0, duration: 0.32, ease: "power2.out" }, q(t));
+        };
+        var exitCard = function (id, tEnd) {
+          tl.to(host(id), { opacity: 0, duration: 0.3, ease: "power2.in" }, q(tEnd - 0.3));
+        };
+
+        /* ============ card-01 : 0.9 – 6.6 ============ */
+        enterPanel("card-01", 0.9, "#c1-panel");
+        var c1 = { v: 0 };
+        var c1El = document.getElementById("c1-count");
+        tl.to(c1, {
+          v: 21600, duration: q(6.32) - q(3.84), ease: "power1.inOut",
+          onUpdate: function () { c1El.textContent = fmt(c1.v); }
+        }, q(3.84));
+        exitCard("card-01", 6.6);
+
+        /* ============ card-02 : 6.9 – 15.0 ============ */
+        enterPanel("card-02", 6.9, "#c2-panel");
+        var hi = function (sel, t) {
+          tl.to(sel, {
+            backgroundColor: "rgba(91,140,255,0.16)", borderColor: "rgba(91,140,255,0.65)",
+            color: "#e7e9ee", duration: 0.2, ease: "power2.out"
+          }, q(t));
+        };
+        hi("#c2-tab1", 6.9);   /* "Transcribe" 6.88 (card opens 6.9) */
+        hi("#c2-tab2", 8.48);  /* "cut" */
+        hi("#c2-tab3", 9.92);  /* "design" */
+        hi("#c2-tab4", 13.68); /* "timeline" */
+        /* red badge pop on "timeline" — the single back.out pop */
+        tl.fromTo("#c2-badge", { opacity: 0, scale: 0.5 },
+          { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, q(13.68));
+        /* Hope tab highlight + wobble on "pray" 14.4 */
+        tl.to("#c2-tab5", {
+          backgroundColor: "rgba(248,113,113,0.14)", borderColor: "rgba(248,113,113,0.6)",
+          color: "#f87171", duration: 0.2, ease: "power2.out"
+        }, q(14.4));
+        tl.to("#c2-tab5", {
+          keyframes: [
+            { rotation: -6, duration: 0.09 },
+            { rotation: 5, duration: 0.09 },
+            { rotation: -3, duration: 0.09 },
+            { rotation: 0, duration: 0.09 }
+          ], ease: "power1.inOut"
+        }, q(14.4));
+        exitCard("card-02", 15.0);
+
+        /* ============ card-03 : 15.16 – 17.4 ============ */
+        tl.fromTo(host("card-03"), { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, q(15.16));
+        tl.fromTo("#c3-win", { scale: 0.88, y: 26 },
+          { scale: 1, y: 0, duration: 0.35, ease: "power2.out" }, q(15.16));
+        exitCard("card-03", 17.4);
+
+        /* ============ card-04 : 17.6 – 20.0 ============ */
+        enterPanel("card-04", 17.6, "#c4-panel");
+        /* file chip drops in on "upload" 17.68 */
+        tl.fromTo("#c4-chip", { opacity: 0, y: -90, scale: 0.9 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "power2.out" }, q(17.68));
+        /* progress fills 18.1 -> 19.1 */
+        tl.fromTo("#c4-fill", { scaleX: 0, transformOrigin: "0% 50%" },
+          { scaleX: 1, duration: 1.0, ease: "power1.inOut" }, q(18.1));
+        /* status on "that's" 19.28 */
+        tl.fromTo("#c4-status", { opacity: 0, y: 10 },
+          { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, q(19.28));
+        exitCard("card-04", 20.0);
+
+        /* ============ card-05 : 20.9 – 27.2 ============ */
+        enterPanel("card-05", 20.9, "#c5-panel");
+        /* playhead sweep, finite */
+        tl.fromTo("#c5-playhead", { x: 0 }, { x: 920, duration: q(26.6) - q(21.0), ease: "none" }, q(21.0));
+        tl.fromTo("#c5-chip1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, q(22.88));
+        tl.fromTo("#c5-chip2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, q(23.92));
+        tl.fromTo("#c5-chip3", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, q(26.3));
+        exitCard("card-05", 27.2);
+
+        /* ============ card-06 : 27.4 – 31.0 ============ */
+        enterPanel("card-06", 27.4, "#c6-panel");
+        tl.fromTo("#c6-s1", { opacity: 0, x: 70 }, { opacity: 1, x: 0, duration: 0.32, ease: "power2.out" }, q(28.4));  /* "card." */
+        tl.fromTo("#c6-s2", { opacity: 0, x: 70 }, { opacity: 1, x: 0, duration: 0.32, ease: "power2.out" }, q(30.24)); /* "diagram." */
+        exitCard("card-06", 31.0);
+
+        /* ============ card-07 : 31.1 – 33.6 ============ */
+        tl.fromTo(host("card-07"), { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, q(31.1));
+        tl.fromTo("#c7-s3", { opacity: 0, x: 70 }, { opacity: 1, x: 0, duration: 0.32, ease: "power2.out" }, q(32.08)); /* "human" */
+        /* panel minimizes itself to bottom-right corner on "way" 33.2 */
+        tl.to("#c7-panel", {
+          scale: 0.06, x: 460, y: 560, opacity: 0, duration: 0.35,
+          ease: "power2.in", transformOrigin: "100% 100%"
+        }, q(33.2));
+        tl.to(host("card-07"), { opacity: 0, duration: 0.05 }, q(33.55));
+        /* clean video 33.6 – 37.3 */
+
+        /* ============ card-08 : 37.5 – 41.2 ============ */
+        enterPanel("card-08", 37.5, "#c8-panel");
+        var flip = function (sel, t) {
+          tl.fromTo(sel, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power2.out" }, q(t));
+        };
+        flip("#c8-d1", 38.64); /* Captions */
+        flip("#c8-d2", 39.36); /* graphics */
+        flip("#c8-d3", 40.0);  /* timing */
+        flip("#c8-d4", 40.56); /* sound */
+        tl.fromTo("#c8-export", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }, q(40.7));
+        exitCard("card-08", 41.2);
+
+        /* ============ card-09 : 43.1 – 50.6 ============ */
+        enterPanel("card-09", 43.1, "#c9-panel");
+        /* slow-ish playhead drift inside mini timeline (finite) */
+        tl.fromTo("#c9-playhead", { x: 0 }, { x: 240, duration: q(48.3) - q(43.4), ease: "none" }, q(43.4));
+        /* cursor appears, moves to block 2 */
+        tl.fromTo("#c9-cursor", { opacity: 0, x: 0, y: 0 }, { opacity: 1, x: 0, y: 0, duration: 0.2, ease: "power2.out" }, q(48.1));
+        tl.to("#c9-cursor", { x: -420, y: -220, duration: 0.4, ease: "power2.inOut" }, q(48.1));
+        /* drag block 2 on "Change" 48.56 */
+        tl.to("#c9-b2", { x: 96, scale: 1.04, duration: 0.32, ease: "power2.inOut" }, q(48.56));
+        tl.to("#c9-cursor", { x: -324, y: -220, duration: 0.32, ease: "power2.inOut" }, q(48.56));
+        tl.to("#c9-b2", { scale: 1, duration: 0.15, ease: "power2.out" }, q(48.92));
+        /* cursor drifts down toward chat, fades */
+        tl.to("#c9-cursor", { x: -160, y: 60, opacity: 0, duration: 0.35, ease: "power2.inOut" }, q(49.3));
+        /* chat types on "just (ask)" 49.84 */
+        tl.to("#c9-ph", { opacity: 0, duration: 0.15, ease: "power1.in" }, q(49.84));
+        tl.to("#c9-chattext .ch", { opacity: 1, duration: 0.02, stagger: 0.028, ease: "none" }, q(49.84));
+        /* send button pulse at 50.3 */
+        tl.to("#c9-send", {
+          keyframes: [
+            { scale: 1.18, duration: 0.14 },
+            { scale: 1, duration: 0.16 }
+          ], ease: "power2.inOut"
+        }, q(50.3));
+        exitCard("card-09", 50.6);
+
+        /* ============ card-10 : 50.9 – 56.6 ============ */
+        tl.fromTo(host("card-10"), { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, q(50.9));
+        var c10 = { v: 21600 };
+        var c10El = document.getElementById("c10-timer");
+        tl.to(c10, {
+          v: 360, duration: q(53.1) - q(51.0), ease: "power2.inOut",
+          onUpdate: function () { c10El.textContent = fmt(c10.v); }
+        }, q(51.0));
+        /* timer turns green as it lands on 0:06:00 */
+        tl.to("#c10-timer", { color: "#34d399", duration: 0.25, ease: "power2.out" }, q(52.9));
+        /* CTA button on "Upload" 53.44 */
+        tl.fromTo("#c10-cta", { opacity: 0, y: 24, scale: 0.96 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "power2.out" }, q(53.44));
+        /* wordmark on "get your edit back" 54.88 */
+        tl.fromTo("#c10-mark", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, q(54.88));
+        exitCard("card-10", 56.6);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["talking-head-recut"] = tl;
+      })();
+    </script>
+  </body>
+</html>

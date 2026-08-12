@@ -1,0 +1,713 @@
+{
+  "project": "../../stage1/workspace/critic/run18",
+  "exceptions": [],
+  "before": {
+    "errorCount": 0,
+    "warningCount": 38,
+    "excusedCount": 0,
+    "blocksExport": false,
+    "rules": {
+      "caption_type_too_small": 20,
+      "footage_contrast_low": 18
+    }
+  },
+  "after": {
+    "errorCount": 0,
+    "warningCount": 21,
+    "excusedCount": 0,
+    "blocksExport": false,
+    "rules": {
+      "footage_contrast_low": 19,
+      "hero_type_too_small": 2
+    }
+  },
+  "applied": [
+    {
+      "rule": "caption_type_too_small",
+      "ref": {
+        "domId": "c01-tag",
+        "hfId": null
+      },
+      "at": 2.51,
+      "message": "\"content\" renders at 42px, under the 56px floor for readable type on a phone.",
+      "op": {
+        "type": "setStyle",
+        "target": "hf-8nda",
+        "styles": {
+          "fontSize": "56px"
+        }
+      },
+      "patches": [
+        {
+          "op": "add",
+          "path": "/elements/hf-8nda/inlineStyles/fontSize",
+          "value": "56px"
+        }
+      ],
+      "inversePatches": [
+        {
+          "op": "remove",
+          "path": "/elements/hf-8nda/inlineStyles/fontSize"
+        }
+      ]
+    },
+    {
+      "rule": "caption_type_too_small",
+      "ref": {
+        "domId": "c02-tag",
+        "hfId": null
+      },
+      "at": 4,
+      "message": "\"SIX HOURS\" renders at 54px, under the 56px floor for readable type on a phone.",
+      "op": {
+        "type": "setStyle",
+        "target": "hf-t6p1",
+        "styles": {
+          "fontSize": "56px"
+        }
+      },
+      "patches": [
+        {
+          "op": "add",
+          "path": "/elements/hf-t6p1/inlineStyles/fontSize",
+          "value": "56px"
+        }
+      ],
+      "inversePatches": [
+        {
+          "op": "remove",
+          "path": "/elements/hf-t6p1/inlineStyles/fontSize"
+        }
+      ]
+    },
+    {
+      "rule": "caption_type_too_small",
+      "ref": {
+        "domId": "c03-tag",
+        "hfId": null
+      },
+      "at": 5.22,
+      "message": "\"FIVE TOOLS\" renders at 54px, under the 56px floor for readable type on a phone.",
+      "op": {
+        "type": "setStyle",
+        "target": "hf-3pl4",
+        "styles": {
+          "fontSize": "56px"
+        }
+      },
+      "patches": [
+        {
+          "op": "add",
+          "path": "/elements/hf-3pl4/inlineStyles/fontSize",
+          "value": "56px"
+        }
+      ],
+      "inversePatches": [
+        {
+          "op": "remove",
+          "path": "/elements/hf-3pl4/inlineStyles/fontSize"
+        }
+      ]
+    },
+    {
+      "rule": "caption_type_too_small",
+      "ref": {
+        "domId": "c04-tag",
+        "hfId": null
+      },
+      "at": 7.23,
+      "message": "\"transcribe\" renders at 42px, under the 56px floor for readable type on a phone.",
+      "op": {
+        "type": "setStyle",
+        "target": "hf-72if",
+        "styles": {
+          "fontSize": "56px"
+        }
+      },
+      "patches": [
+        {
+          "op": "add",
+          "path": "/elements/hf-72if/inlineStyles/fontSize",
+          "value": "56px"
+        }
+      ],
+      "inversePatches": [
+        {
+          "op": "remove",
+          "path": "/elements/hf-72if/inlineStyles/fontSize"
+        }
+      ]
+    },
+    {
+      "rule": "caption_type_too_small",
+      "ref": {
+        "domId": "c05-tag",
+        "hfId": null
+      },
+      "at": 8.83,
+      "message": "\"cut\" renders at 42px, under the 56px floor for readable type on a phone.",
+      "op": {
+        "type": "setStyle",
+        "target": "hf-j1m3",
+        "styles": {
+          "fontSize": "56px"
+        }
+      },
+      "patches": [
+        {
+          "op": "add",
+          "path": "/elements/hf-j1m3/inlineStyles/fontSize",
+          "value": "56px"
+        }
+      ],
+      "inversePatches": [
+        {
+          "op": "remove",
+          "path": "/elements/hf-j1m3/inlineStyles/fontSize"
+        }
+      ]
+    },
+    {
+      "rule": "caption_type_too_small",
+      "ref": {
+        "domId": "c06-tag",
+        "hfId": null
+      },
+      "at": 10.27,
+      "message": "\"design\" renders at 42px, under the 56px floor for readable type on a phone.",
+      "op": {
+        "type": "setStyle",
+        "target": "hf-ka3c",
+        "styles": {
+          "fontSize": "56px"
+        }
+      },
+      "patches": [
+        {
+          "op": "add",
+          "path": "/elements/hf-ka3c/inlineStyles/fontSize",
+          "value": "56px"
+        }
+      ],
+      "inversePatches": [
+        {
+          "op": "remove",
+          "path": "/elements/hf-ka3c/inlineStyles/fontSize"
+        }
+      ]
+    },
+    {
+      "rule": "caption_type_too_small",
+      "ref": {
+        "domId": "c07-tag",
+        "hfId": null
+      },
+      "at": 12.91,
+      "message": "\"drag. drop.\" renders at 42px, under the 56px floor for readable type on a phone.",
+      "op": {
+        "type": "setStyle",
+        "target": "hf-xfs4",
+        "styles": {
+          "fontSize": "56px"
+        }
+      },
+      "patches": [
+        {
+          "op": "add",
+          "path": "/elements/hf-xfs4/inlineStyles/fontSize",
+          "value": "56px"
+        }
+      ],
+      "inversePatches": [
+        {
+          "op": "remove",
+          "path": "/elements/hf-xfs4/inlineStyles/fontSize"
+        }
+      ]
+    },
+    {
+      "rule": "caption_type_too_small",
+      "ref": {
+        "domId": "c09-tag",
+        "hfId": null
+      },
+      "at": 16,
+      "message": "\"Cloud\" renders at 46px, under the 56px floor for readable type on a phone.",
+      "op": {
+        "type": "setStyle",
+        "target": "hf-hggi",
+        "styles": {
+          "fontSize": "56px"
+        }
+      },
+      "patches": [
+        {
+          "op": "add",
+          "path": "/elements/hf-hggi/inlineStyles/fontSize",
+          "value": "56px"
+        }
+      ],
+      "inversePatches": [
+        {
+          "op": "remove",
+          "path": "/elements/hf-hggi/inlineStyles/fontSize"
+        }
+      ]
+    },
+    {
+      "rule": "caption_type_too_small",
+      "ref": {
+        "domId": "c10-tag",
+        "hfId": null
+      },
+      "at": 18.03,
+      "message": "\"upload. done.\" renders at 42px, under the 56px floor for readable type on a phone.",
+      "op": {
+        "type": "setStyle",
+        "target": "hf-i7fu",
+        "styles": {
+          "fontSize": "56px"
+        }
+      },
+      "patches": [
+        {
+          "op": "add",
+          "path": "/elements/hf-i7fu/inlineStyles/fontSize",
+          "value": "56px"
+        }
+      ],
+      "inversePatches": [
+        {
+          "op": "remove",
+          "path": "/elements/hf-i7fu/inlineStyles/fontSize"
+        }
+      ]
+    },
+    {
+      "rule": "caption_type_too_small",
+      "ref": {
+        "domId": "c11-t1",
+        "hfId": null
+      },
+      "at": 23.23,
+      "message": "\"word\" renders at 42px, under the 56px floor for readable type on a phone.",
+      "op": {
+        "type": "setStyle",
+        "target": "hf-5cbe",
+        "styles": {
+          "fontSize": "56px"
+        }
+      },
+      "patches": [
+        {
+          "op": "add",
+          "path": "/elements/hf-5cbe/inlineStyles/fontSize",
+          "value": "56px"
+        }
+      ],
+      "inversePatches": [
+        {
+          "op": "remove",
+          "path": "/elements/hf-5cbe/inlineStyles/fontSize"
+        }
+      ]
+    },
+    {
+      "rule": "caption_type_too_small",
+      "ref": {
+        "domId": "c11-t2",
+        "hfId": null
+      },
+      "at": 24.94,
+      "message": "\"pause\" renders at 42px, under the 56px floor for readable type on a phone.",
+      "op": {
+        "type": "setStyle",
+        "target": "hf-kiv8",
+        "styles": {
+          "fontSize": "56px"
+        }
+      },
+      "patches": [
+        {
+          "op": "add",
+          "path": "/elements/hf-kiv8/inlineStyles/fontSize",
+          "value": "56px"
+        }
+      ],
+      "inversePatches": [
+        {
+          "op": "remove",
+          "path": "/elements/hf-kiv8/inlineStyles/fontSize"
+        }
+      ]
+    },
+    {
+      "rule": "caption_type_too_small",
+      "ref": {
+        "domId": "c12-l1",
+        "hfId": null
+      },
+      "at": 27.95,
+      "message": "\"stat card\" renders at 38px, under the 56px floor for readable type on a phone.",
+      "op": {
+        "type": "setStyle",
+        "target": "hf-cbgz",
+        "styles": {
+          "fontSize": "56px"
+        }
+      },
+      "patches": [
+        {
+          "op": "add",
+          "path": "/elements/hf-cbgz/inlineStyles/fontSize",
+          "value": "56px"
+        }
+      ],
+      "inversePatches": [
+        {
+          "op": "remove",
+          "path": "/elements/hf-cbgz/inlineStyles/fontSize"
+        }
+      ]
+    },
+    {
+      "rule": "caption_type_too_small",
+      "ref": {
+        "domId": "c12-l2",
+        "hfId": null
+      },
+      "at": 29.25,
+      "message": "\"comparison diagram\" renders at 38px, under the 56px floor for readable type on a phone.",
+      "op": {
+        "type": "setStyle",
+        "target": "hf-t45v",
+        "styles": {
+          "fontSize": "56px"
+        }
+      },
+      "patches": [
+        {
+          "op": "add",
+          "path": "/elements/hf-t45v/inlineStyles/fontSize",
+          "value": "56px"
+        }
+      ],
+      "inversePatches": [
+        {
+          "op": "remove",
+          "path": "/elements/hf-t45v/inlineStyles/fontSize"
+        }
+      ]
+    },
+    {
+      "rule": "caption_type_too_small",
+      "ref": {
+        "domId": "c13-t1",
+        "hfId": null
+      },
+      "at": 38.99,
+      "message": "\"captions\" renders at 32px, under the 56px floor for readable type on a phone.",
+      "op": {
+        "type": "setStyle",
+        "target": "hf-dtgm",
+        "styles": {
+          "fontSize": "56px"
+        }
+      },
+      "patches": [
+        {
+          "op": "add",
+          "path": "/elements/hf-dtgm/inlineStyles/fontSize",
+          "value": "56px"
+        }
+      ],
+      "inversePatches": [
+        {
+          "op": "remove",
+          "path": "/elements/hf-dtgm/inlineStyles/fontSize"
+        }
+      ]
+    },
+    {
+      "rule": "caption_type_too_small",
+      "ref": {
+        "domId": "c13-t2",
+        "hfId": null
+      },
+      "at": 39.92,
+      "message": "\"graphics\" renders at 32px, under the 56px floor for readable type on a phone.",
+      "op": {
+        "type": "setStyle",
+        "target": "hf-o7p3",
+        "styles": {
+          "fontSize": "56px"
+        }
+      },
+      "patches": [
+        {
+          "op": "add",
+          "path": "/elements/hf-o7p3/inlineStyles/fontSize",
+          "value": "56px"
+        }
+      ],
+      "inversePatches": [
+        {
+          "op": "remove",
+          "path": "/elements/hf-o7p3/inlineStyles/fontSize"
+        }
+      ]
+    },
+    {
+      "rule": "caption_type_too_small",
+      "ref": {
+        "domId": "c14-tag",
+        "hfId": null
+      },
+      "at": 45.47,
+      "message": "\"editable\" renders at 46px, under the 56px floor for readable type on a phone.",
+      "op": {
+        "type": "setStyle",
+        "target": "hf-ry4f",
+        "styles": {
+          "fontSize": "56px"
+        }
+      },
+      "patches": [
+        {
+          "op": "add",
+          "path": "/elements/hf-ry4f/inlineStyles/fontSize",
+          "value": "56px"
+        }
+      ],
+      "inversePatches": [
+        {
+          "op": "remove",
+          "path": "/elements/hf-ry4f/inlineStyles/fontSize"
+        }
+      ]
+    }
+  ],
+  "reverted": [],
+  "skipped": [
+    {
+      "rule": "footage_contrast_low",
+      "ref": {
+        "domId": "c02-tag",
+        "hfId": null
+      },
+      "at": 4,
+      "message": "\"SIX HOURS\" sits at 1.39:1 against the footage (and any scrim over it) behind it at 4.00s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+      "reason": "no deterministic correction — this one needs a human decision"
+    },
+    {
+      "rule": "footage_contrast_low",
+      "ref": {
+        "domId": null,
+        "hfId": null
+      },
+      "at": 5.22,
+      "message": "\"per edit\" sits at 1.68:1 against the footage (and any scrim over it) behind it at 5.22s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+      "reason": "no deterministic correction — this one needs a human decision"
+    },
+    {
+      "rule": "footage_contrast_low",
+      "ref": {
+        "domId": "c03-tag",
+        "hfId": null
+      },
+      "at": 5.31,
+      "message": "\"FIVE TOOLS\" sits at 2.74:1 against the footage (and any scrim over it) behind it at 5.31s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+      "reason": "no deterministic correction — this one needs a human decision"
+    },
+    {
+      "rule": "caption_type_too_small",
+      "ref": {
+        "domId": null,
+        "hfId": null
+      },
+      "at": 7.23,
+      "message": "\"→\" renders at 42px, under the 56px floor for readable type on a phone.",
+      "reason": "no deterministic correction — this one needs a human decision"
+    },
+    {
+      "rule": "footage_contrast_low",
+      "ref": {
+        "domId": null,
+        "hfId": null
+      },
+      "at": 7.23,
+      "message": "\"→\" sits at 1.95:1 against the footage (and any scrim over it) behind it at 7.23s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+      "reason": "no deterministic correction — this one needs a human decision"
+    },
+    {
+      "rule": "footage_contrast_low",
+      "ref": {
+        "domId": "c06-tag",
+        "hfId": null
+      },
+      "at": 10.27,
+      "message": "\"design\" sits at 1.68:1 against the footage (and any scrim over it) behind it at 10.27s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+      "reason": "no deterministic correction — this one needs a human decision"
+    },
+    {
+      "rule": "footage_contrast_low",
+      "ref": {
+        "domId": "c07-tag",
+        "hfId": null
+      },
+      "at": 12.91,
+      "message": "\"drag. drop.\" sits at 1.68:1 against the footage (and any scrim over it) behind it at 12.91s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+      "reason": "no deterministic correction — this one needs a human decision"
+    },
+    {
+      "rule": "caption_type_too_small",
+      "ref": {
+        "domId": null,
+        "hfId": null
+      },
+      "at": 16,
+      "message": "\"Clips\" renders at 46px, under the 56px floor for readable type on a phone.",
+      "reason": "no deterministic correction — this one needs a human decision"
+    },
+    {
+      "rule": "footage_contrast_low",
+      "ref": {
+        "domId": "c10-tag",
+        "hfId": null
+      },
+      "at": 18.03,
+      "message": "\"upload. done.\" sits at 2.03:1 against the footage (and any scrim over it) behind it at 18.03s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+      "reason": "no deterministic correction — this one needs a human decision"
+    },
+    {
+      "rule": "caption_type_too_small",
+      "ref": {
+        "domId": null,
+        "hfId": null
+      },
+      "at": 23.23,
+      "message": "\"every\" renders at 42px, under the 56px floor for readable type on a phone.",
+      "reason": "no deterministic correction — this one needs a human decision"
+    },
+    {
+      "rule": "footage_contrast_low",
+      "ref": {
+        "domId": "c11-t1",
+        "hfId": null
+      },
+      "at": 23.23,
+      "message": "\"word\" sits at 1.06:1 against the footage (and any scrim over it) behind it at 23.23s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+      "reason": "no deterministic correction — this one needs a human decision"
+    },
+    {
+      "rule": "footage_contrast_low",
+      "ref": {
+        "domId": null,
+        "hfId": null
+      },
+      "at": 23.23,
+      "message": "\"every\" sits at 2.79:1 against the footage (and any scrim over it) behind it at 23.23s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+      "reason": "no deterministic correction — this one needs a human decision"
+    },
+    {
+      "rule": "footage_contrast_low",
+      "ref": {
+        "domId": "c11-t2",
+        "hfId": null
+      },
+      "at": 24.94,
+      "message": "\"pause\" sits at 1.69:1 against the footage (and any scrim over it) behind it at 24.94s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+      "reason": "no deterministic correction — this one needs a human decision"
+    },
+    {
+      "rule": "footage_contrast_low",
+      "ref": {
+        "domId": "c12-l1",
+        "hfId": null
+      },
+      "at": 27.95,
+      "message": "\"stat card\" sits at 1.58:1 against the footage (and any scrim over it) behind it at 27.95s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+      "reason": "no deterministic correction — this one needs a human decision"
+    },
+    {
+      "rule": "footage_contrast_low",
+      "ref": {
+        "domId": "c12-l2",
+        "hfId": null
+      },
+      "at": 29.25,
+      "message": "\"comparison diagram\" sits at 1.48:1 against the footage (and any scrim over it) behind it at 29.25s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+      "reason": "no deterministic correction — this one needs a human decision"
+    },
+    {
+      "rule": "footage_contrast_low",
+      "ref": {
+        "domId": "c13-t1",
+        "hfId": null
+      },
+      "at": 38.99,
+      "message": "\"captions\" sits at 2.25:1 against the footage (and any scrim over it) behind it at 38.99s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+      "reason": "no deterministic correction — this one needs a human decision"
+    },
+    {
+      "rule": "footage_contrast_low",
+      "ref": {
+        "domId": "c13-t2",
+        "hfId": null
+      },
+      "at": 39.92,
+      "message": "\"graphics\" sits at 1.01:1 against the footage (and any scrim over it) behind it at 39.92s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+      "reason": "no deterministic correction — this one needs a human decision"
+    },
+    {
+      "rule": "caption_type_too_small",
+      "ref": {
+        "domId": null,
+        "hfId": null
+      },
+      "at": 45.47,
+      "message": "\"every layer\" renders at 46px, under the 56px floor for readable type on a phone.",
+      "reason": "no deterministic correction — this one needs a human decision"
+    },
+    {
+      "rule": "footage_contrast_low",
+      "ref": {
+        "domId": "c14-tag",
+        "hfId": null
+      },
+      "at": 45.47,
+      "message": "\"editable\" sits at 1.10:1 against the footage (and any scrim over it) behind it at 45.47s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+      "reason": "no deterministic correction — this one needs a human decision"
+    },
+    {
+      "rule": "footage_contrast_low",
+      "ref": {
+        "domId": "c15-t1",
+        "hfId": null
+      },
+      "at": 51.23,
+      "message": "\"6h\" sits at 1.13:1 against the footage (and any scrim over it) behind it at 51.23s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+      "reason": "no deterministic correction — this one needs a human decision"
+    },
+    {
+      "rule": "footage_contrast_low",
+      "ref": {
+        "domId": "c15-t2",
+        "hfId": null
+      },
+      "at": 53.74,
+      "message": "\"6min\" sits at 1.10:1 against the footage (and any scrim over it) behind it at 53.74s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+      "reason": "no deterministic correction — this one needs a human decision"
+    },
+    {
+      "rule": "footage_contrast_low",
+      "ref": {
+        "domId": "c15-line",
+        "hfId": null
+      },
+      "at": 53.74,
+      "message": "\"get your edit back.\" sits at 1.03:1 against the footage (and any scrim over it) behind it at 53.74s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+      "reason": "no deterministic correction — this one needs a human decision"
+    }
+  ]
+}

@@ -1,0 +1,2427 @@
+[
+  {
+    "run": "09",
+    "expectation": "reference — must pass clean",
+    "sampledFrames": 48,
+    "errorCount": 0,
+    "warningCount": 24,
+    "rules": {
+      "caption_type_too_small": 13,
+      "footage_contrast_low": 2,
+      "hero_type_too_small": 8,
+      "speaker_hidden_too_long": 1
+    },
+    "findings": [
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 0.95,
+        "ref": {
+          "domId": "c1-h1",
+          "hfId": null
+        },
+        "message": "\"every good short\" renders at 44px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 44,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "hero_type_too_small",
+        "severity": "warning",
+        "at": 7.19,
+        "ref": {
+          "domId": null,
+          "hfId": null
+        },
+        "message": "\"TRANSCRIBE\" is laid out as the hero of this beat but renders at 122px, under the 180px portrait floor. Either scale it up or redesign the panel — this is the size drift the spike found in every timid run.",
+        "evidence": {
+          "fontSizePx": 122,
+          "floorPx": 180,
+          "widthShare": 0.6929253472222222
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "footage_contrast_low",
+        "severity": "warning",
+        "at": 13.95,
+        "ref": {
+          "domId": null,
+          "hfId": null
+        },
+        "message": "\"TIMELINE\" sits at 2.97:1 against the footage (and any scrim over it) behind it at 13.95s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+        "evidence": {
+          "contrastRatio": 2.9720498595156943,
+          "textColor": "rgb(255, 255, 255)",
+          "sampledFootageRgb": {
+            "r": 170,
+            "g": 145,
+            "b": 127
+          },
+          "compositedBackgroundRgb": {
+            "r": 170,
+            "g": 145,
+            "b": 127
+          },
+          "sourceRegion": {
+            "x": 0,
+            "y": 970,
+            "width": 1280,
+            "height": 210
+          }
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "hero_type_too_small",
+        "severity": "warning",
+        "at": 13.95,
+        "ref": {
+          "domId": null,
+          "hfId": null
+        },
+        "message": "\"TIMELINE\" is laid out as the hero of this beat but renders at 176px, under the 180px portrait floor. Either scale it up or redesign the panel — this is the size drift the spike found in every timid run.",
+        "evidence": {
+          "fontSizePx": 176,
+          "floorPx": 180,
+          "widthShare": 1.0044998734085648
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 15.55,
+        "ref": {
+          "domId": "c6-ib",
+          "hfId": null
+        },
+        "message": "\"I built\" renders at 40px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 40,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "hero_type_too_small",
+        "severity": "warning",
+        "at": 17.95,
+        "ref": {
+          "domId": null,
+          "hfId": null
+        },
+        "message": "\"UPLOAD.\" is laid out as the hero of this beat but renders at 150px, under the 180px portrait floor. Either scale it up or redesign the panel — this is the size drift the spike found in every timid run.",
+        "evidence": {
+          "fontSizePx": 150,
+          "floorPx": 180,
+          "widthShare": 0.5825520833333333
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "hero_type_too_small",
+        "severity": "warning",
+        "at": 20,
+        "ref": {
+          "domId": null,
+          "hfId": null
+        },
+        "message": "\"THAT’S IT.\" is laid out as the hero of this beat but renders at 150px, under the 180px portrait floor. Either scale it up or redesign the panel — this is the size drift the spike found in every timid run.",
+        "evidence": {
+          "fontSizePx": 150,
+          "floorPx": 180,
+          "widthShare": 0.6792390046296296
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 21.4,
+        "ref": {
+          "domId": "c8-w1",
+          "hfId": null
+        },
+        "message": "\"it reads\" renders at 40px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 40,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "speaker_hidden_too_long",
+        "severity": "warning",
+        "at": 21.4,
+        "ref": {
+          "domId": null
+        },
+        "message": "full-bleed graphics cover the footage from 21.40s to 32.00s (10.6s). Past ~8s the viewer loses the speaker and the piece stops feeling like a talking head.",
+        "evidence": {
+          "fromSeconds": 21.4,
+          "toSeconds": 32,
+          "lengthSeconds": 10.600000000000001
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 21.99,
+        "ref": {
+          "domId": "c8-w2",
+          "hfId": null
+        },
+        "message": "\"what you\" renders at 40px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 40,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 21.99,
+        "ref": {
+          "domId": "c8-w3",
+          "hfId": null
+        },
+        "message": "\"actually\" renders at 40px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 40,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 23.13,
+        "ref": {
+          "domId": "c9-a-every",
+          "hfId": null
+        },
+        "message": "\"every\" renders at 40px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 40,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 24,
+        "ref": {
+          "domId": "c9-b-every",
+          "hfId": null
+        },
+        "message": "\"every\" renders at 40px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 40,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 27.79,
+        "ref": {
+          "domId": "c10-a-lead",
+          "hfId": null
+        },
+        "message": "\"a stat becomes a\" renders at 40px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 40,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 37.05,
+        "ref": {
+          "domId": "c11-lead",
+          "hfId": null
+        },
+        "message": "\"and then it builds the\" renders at 40px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 40,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "hero_type_too_small",
+        "severity": "warning",
+        "at": 38.95,
+        "ref": {
+          "domId": null,
+          "hfId": null
+        },
+        "message": "\"CAPTIONS.\" is laid out as the hero of this beat but renders at 132px, under the 180px portrait floor. Either scale it up or redesign the panel — this is the size drift the spike found in every timid run.",
+        "evidence": {
+          "fontSizePx": 132,
+          "floorPx": 180,
+          "widthShare": 0.6485966435185185
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "hero_type_too_small",
+        "severity": "warning",
+        "at": 39.92,
+        "ref": {
+          "domId": null,
+          "hfId": null
+        },
+        "message": "\"GRAPHICS.\" is laid out as the hero of this beat but renders at 132px, under the 180px portrait floor. Either scale it up or redesign the panel — this is the size drift the spike found in every timid run.",
+        "evidence": {
+          "fontSizePx": 132,
+          "floorPx": 180,
+          "widthShare": 0.6463252314814815
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 43.4,
+        "ref": {
+          "domId": "c13-lead",
+          "hfId": null
+        },
+        "message": "\"it’s not just the\" renders at 40px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 40,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 45.35,
+        "ref": {
+          "domId": "c14-every",
+          "hfId": null
+        },
+        "message": "\"every\" renders at 40px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 40,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "footage_contrast_low",
+        "severity": "warning",
+        "at": 46.18,
+        "ref": {
+          "domId": "c14-g3",
+          "hfId": null
+        },
+        "message": "\"LAYER\" sits at 2.82:1 against the footage (and any scrim over it) behind it at 46.18s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+        "evidence": {
+          "contrastRatio": 2.816379426577057,
+          "textColor": "rgb(255, 255, 255)",
+          "sampledFootageRgb": {
+            "r": 173,
+            "g": 150,
+            "b": 129
+          },
+          "compositedBackgroundRgb": {
+            "r": 173,
+            "g": 150,
+            "b": 129
+          },
+          "sourceRegion": {
+            "x": 0,
+            "y": 950,
+            "width": 1280,
+            "height": 226
+          }
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "hero_type_too_small",
+        "severity": "warning",
+        "at": 48.85,
+        "ref": {
+          "domId": null,
+          "hfId": null
+        },
+        "message": "\"YOURSELF.\" is laid out as the hero of this beat but renders at 132px, under the 180px portrait floor. Either scale it up or redesign the panel — this is the size drift the spike found in every timid run.",
+        "evidence": {
+          "fontSizePx": 132,
+          "floorPx": 180,
+          "widthShare": 0.6468026620370371
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "hero_type_too_small",
+        "severity": "warning",
+        "at": 52,
+        "ref": {
+          "domId": "c16-hours",
+          "hfId": null
+        },
+        "message": "\"HOURS\" is laid out as the hero of this beat but renders at 170px, under the 180px portrait floor. Either scale it up or redesign the panel — this is the size drift the spike found in every timid run.",
+        "evidence": {
+          "fontSizePx": 170,
+          "floorPx": 180,
+          "widthShare": 0.5448061342592593
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 53.71,
+        "ref": {
+          "domId": "c17-l1",
+          "hfId": null
+        },
+        "message": "\"upload your footage,\" renders at 40px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 40,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 55.23,
+        "ref": {
+          "domId": "c17-l2",
+          "hfId": null
+        },
+        "message": "\"get your edit\" renders at 40px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 40,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      }
+    ],
+    "skipped": []
+  },
+  {
+    "run": "03",
+    "expectation": "known weak: stack dead space",
+    "sampledFrames": 35,
+    "errorCount": 2,
+    "warningCount": 24,
+    "rules": {
+      "caption_type_too_small": 12,
+      "fabricated_content": 2,
+      "footage_contrast_low": 1,
+      "hero_type_too_small": 8,
+      "soft_cut": 2,
+      "stack_layout_dead_space": 1
+    },
+    "findings": [
+      {
+        "rule": "fabricated_content",
+        "severity": "error",
+        "at": 27.4,
+        "ref": {
+          "domId": null,
+          "hfId": "hf-1mcq"
+        },
+        "message": "\"37\" is on screen but is not spoken in the transcript, not a recorded allowed term, and not a fact about this project. Ground it or remove it.",
+        "evidence": {
+          "text": "37%",
+          "number": "37"
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "fabricated_content",
+        "severity": "error",
+        "at": 50.8,
+        "ref": {
+          "domId": "c10-ratio",
+          "hfId": "hf-d26f"
+        },
+        "message": "\"60\" is on screen but is not spoken in the transcript, not a recorded allowed term, and not a fact about this project. Ground it or remove it.",
+        "evidence": {
+          "text": "60× shorter",
+          "number": "60"
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 1.25,
+        "ref": {
+          "domId": "c1-kick",
+          "hfId": null
+        },
+        "message": "\"Every short you’ve seen this week\" renders at 25px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 25,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "stack_layout_dead_space",
+        "severity": "warning",
+        "at": 1.25,
+        "ref": {
+          "domId": null,
+          "selector": "video"
+        },
+        "message": "the portrait source occupies 19% of a portrait frame at 1.25s with nothing filling the rest. This is the stack-layout failure from runs 03 and 14: a 9:16 source docked into a landscape-shaped slot becomes a small floating column in dead space.",
+        "evidence": {
+          "videoRect": {
+            "x": 302,
+            "y": 60,
+            "width": 475.20001220703125,
+            "height": 844.7999877929688
+          },
+          "stage": {
+            "width": 1080,
+            "height": 1920
+          },
+          "videoAreaShare": 0.1936000021757902,
+          "contentAreaShare": 0.010933318314728914
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 7.05,
+        "ref": {
+          "domId": null,
+          "hfId": null
+        },
+        "message": "\"TRANSCRIBE\" renders at 40px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 40,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 10.85,
+        "ref": {
+          "domId": null,
+          "hfId": null
+        },
+        "message": "\"CUT\" renders at 40px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 40,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 10.85,
+        "ref": {
+          "domId": null,
+          "hfId": null
+        },
+        "message": "\"DESIGN\" renders at 40px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 40,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "soft_cut",
+        "severity": "warning",
+        "at": 15.166666666666666,
+        "ref": {
+          "domId": null,
+          "selector": ".card-host[data-card-id=\"card-03\"]"
+        },
+        "message": ".card-host[data-card-id=\"card-03\"] enters over 0.25s at 15.17s. A scene change reads as an edit only when it cuts in 0.12s or less.",
+        "evidence": {
+          "selector": ".card-host[data-card-id=\"card-03\"]",
+          "durationSeconds": 0.25,
+          "thresholdSeconds": 0.12
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 15.52,
+        "ref": {
+          "domId": "c3-meta",
+          "hfId": null
+        },
+        "message": "\"5 tools 1\" renders at 24px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 24,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 15.52,
+        "ref": {
+          "domId": null,
+          "hfId": null
+        },
+        "message": "\"→\" renders at 24px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 24,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "footage_contrast_low",
+        "severity": "warning",
+        "at": 16,
+        "ref": {
+          "domId": "c3-slab",
+          "hfId": null
+        },
+        "message": "\"CloudClips\" sits at 1.00:1 against the footage (and any scrim over it) behind it at 16.00s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+        "evidence": {
+          "contrastRatio": 1,
+          "textColor": "rgb(255, 255, 255)",
+          "sampledFootageRgb": {
+            "r": 72,
+            "g": 49,
+            "b": 46
+          },
+          "compositedBackgroundRgb": {
+            "r": 255,
+            "g": 255,
+            "b": 255
+          },
+          "sourceRegion": {
+            "x": 0,
+            "y": 1808,
+            "width": 1280,
+            "height": 468
+          }
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "hero_type_too_small",
+        "severity": "warning",
+        "at": 16,
+        "ref": {
+          "domId": "c3-slab",
+          "hfId": null
+        },
+        "message": "\"CloudClips\" is laid out as the hero of this beat but renders at 88px, under the 180px portrait floor. Either scale it up or redesign the panel — this is the size drift the spike found in every timid run.",
+        "evidence": {
+          "fontSizePx": 88,
+          "floorPx": 180,
+          "widthShare": 0.7340799967447916
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "hero_type_too_small",
+        "severity": "warning",
+        "at": 17.88,
+        "ref": {
+          "domId": "c4-h1",
+          "hfId": null
+        },
+        "message": "\"UPLOAD YOURRAW FOOTAGE.\" is laid out as the hero of this beat but renders at 76px, under the 180px portrait floor. Either scale it up or redesign the panel — this is the size drift the spike found in every timid run.",
+        "evidence": {
+          "fontSizePx": 76,
+          "floorPx": 180,
+          "widthShare": 0.5233651620370371
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 20.58,
+        "ref": {
+          "domId": "c5-kick",
+          "hfId": null
+        },
+        "message": "\"CloudClips reads the audio\" renders at 25px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 25,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "hero_type_too_small",
+        "severity": "warning",
+        "at": 23.73,
+        "ref": {
+          "domId": "c5-h1",
+          "hfId": null
+        },
+        "message": "\"EVERY WORD.EVERY PAUSE.\" is laid out as the hero of this beat but renders at 84px, under the 180px portrait floor. Either scale it up or redesign the panel — this is the size drift the spike found in every timid run.",
+        "evidence": {
+          "fontSizePx": 84,
+          "floorPx": 180,
+          "widthShare": 0.5395399305555556
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 27.75,
+        "ref": {
+          "domId": "c6-kick",
+          "hfId": null
+        },
+        "message": "\"Moment → treatment\" renders at 25px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 25,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 27.75,
+        "ref": {
+          "domId": "c6-lab-l",
+          "hfId": null
+        },
+        "message": "\"A stat\" renders at 30px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 30,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 31.52,
+        "ref": {
+          "domId": "c7-cap",
+          "hfId": null
+        },
+        "message": "\"WHEN YOU’RE JUST BEING HUMAN\" renders at 30px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 30,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 37.35,
+        "ref": {
+          "domId": "c8-kick",
+          "hfId": null
+        },
+        "message": "\"Then it builds\" renders at 25px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 25,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "hero_type_too_small",
+        "severity": "warning",
+        "at": 40,
+        "ref": {
+          "domId": "c8-h1",
+          "hfId": null
+        },
+        "message": "\"THE WHOLE THING.\" is laid out as the hero of this beat but renders at 68px, under the 180px portrait floor. Either scale it up or redesign the panel — this is the size drift the spike found in every timid run.",
+        "evidence": {
+          "fontSizePx": 68,
+          "floorPx": 180,
+          "widthShare": 0.5947337962962963
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "hero_type_too_small",
+        "severity": "warning",
+        "at": 45.38,
+        "ref": {
+          "domId": "c9-h1",
+          "hfId": null
+        },
+        "message": "\"EVERY LAYER\" is laid out as the hero of this beat but renders at 68px, under the 180px portrait floor. Either scale it up or redesign the panel — this is the size drift the spike found in every timid run.",
+        "evidence": {
+          "fontSizePx": 68,
+          "floorPx": 180,
+          "widthShare": 0.8814814814814815
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "hero_type_too_small",
+        "severity": "warning",
+        "at": 45.38,
+        "ref": {
+          "domId": null,
+          "hfId": null
+        },
+        "message": "\"STILL EDITABLE.\" is laid out as the hero of this beat but renders at 68px, under the 180px portrait floor. Either scale it up or redesign the panel — this is the size drift the spike found in every timid run.",
+        "evidence": {
+          "fontSizePx": 68,
+          "floorPx": 180,
+          "widthShare": 0.5924045138888889
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "soft_cut",
+        "severity": "warning",
+        "at": 50.8,
+        "ref": {
+          "domId": null,
+          "selector": ".card-host[data-card-id=\"card-10\"]"
+        },
+        "message": ".card-host[data-card-id=\"card-10\"] enters over 0.30s at 50.80s. A scene change reads as an edit only when it cuts in 0.12s or less.",
+        "evidence": {
+          "selector": ".card-host[data-card-id=\"card-10\"]",
+          "durationSeconds": 0.3,
+          "thresholdSeconds": 0.12
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 51.15,
+        "ref": {
+          "domId": "c10-lab1",
+          "hfId": null
+        },
+        "message": "\"6 HOURS\" renders at 34px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 34,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "hero_type_too_small",
+        "severity": "warning",
+        "at": 53.95,
+        "ref": {
+          "domId": "c10-hero",
+          "hfId": null
+        },
+        "message": "\"SIX MINUTES.\" is laid out as the hero of this beat but renders at 130px, under the 180px portrait floor. Either scale it up or redesign the panel — this is the size drift the spike found in every timid run.",
+        "evidence": {
+          "fontSizePx": 130,
+          "floorPx": 180,
+          "widthShare": 0.8148148148148148
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "hero_type_too_small",
+        "severity": "warning",
+        "at": 53.95,
+        "ref": {
+          "domId": "c10-cta",
+          "hfId": null
+        },
+        "message": "\"Get your edit back.\" is laid out as the hero of this beat but renders at 62px, under the 180px portrait floor. Either scale it up or redesign the panel — this is the size drift the spike found in every timid run.",
+        "evidence": {
+          "fontSizePx": 62,
+          "floorPx": 180,
+          "widthShare": 0.8148148148148148
+        },
+        "hasSuggestedOp": false
+      }
+    ],
+    "skipped": []
+  },
+  {
+    "run": "17",
+    "expectation": "known weak: invisible glass / contrast",
+    "sampledFrames": 23,
+    "errorCount": 0,
+    "warningCount": 6,
+    "rules": {
+      "caption_type_too_small": 3,
+      "dead_space": 2,
+      "footage_contrast_low": 1
+    },
+    "findings": [
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 4,
+        "ref": {
+          "domId": "c1-line",
+          "hfId": null
+        },
+        "message": "\"six hours five tools — every single time\" renders at 36px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 36,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 4,
+        "ref": {
+          "domId": null,
+          "hfId": null
+        },
+        "message": "\"·\" renders at 36px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 36,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "footage_contrast_low",
+        "severity": "warning",
+        "at": 4,
+        "ref": {
+          "domId": null,
+          "hfId": null,
+          "selector": ".root.glass"
+        },
+        "message": "the root.glass panel at 4.00s separates from the footage behind it by only 1.22:1 (floor 1.5:1). This is the glass-over-dark-clothing failure from runs 07 and 17 — the surface is there in the markup and absent on screen.",
+        "evidence": {
+          "fillColor": "rgba(255, 255, 255, 0.1)",
+          "sampledFootageRgb": {
+            "r": 99,
+            "g": 61,
+            "b": 51
+          },
+          "compositedPanelRgb": {
+            "r": 109.97771999999999,
+            "g": 74.65178,
+            "b": 65.35548
+          },
+          "contrastRatio": 1.2186492905814181,
+          "rect": {
+            "x": 60,
+            "y": 1471.77783203125,
+            "width": 960,
+            "height": 170
+          }
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "dead_space",
+        "severity": "warning",
+        "at": 6.8,
+        "ref": {
+          "domId": null
+        },
+        "message": "no graphic between 6.80s and 15.16s (8.4s). A planned breathing beat is a few seconds; past 8s it reads as the edit having stopped.",
+        "evidence": {
+          "fromSeconds": 6.8,
+          "toSeconds": 15.16,
+          "lengthSeconds": 8.36
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "dead_space",
+        "severity": "warning",
+        "at": 19.9,
+        "ref": {
+          "domId": null
+        },
+        "message": "no graphic between 19.90s and 43.10s (23.2s). A planned breathing beat is a few seconds; past 8s it reads as the edit having stopped.",
+        "evidence": {
+          "fromSeconds": 19.9,
+          "toSeconds": 43.1,
+          "lengthSeconds": 23.200000000000003
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 52,
+        "ref": {
+          "domId": "c4-arrow",
+          "hfId": null
+        },
+        "message": "\"→\" renders at 54px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 54,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      }
+    ],
+    "skipped": []
+  },
+  {
+    "run": "18",
+    "expectation": "known weak: undersized type",
+    "sampledFrames": 44,
+    "errorCount": 0,
+    "warningCount": 38,
+    "rules": {
+      "caption_type_too_small": 20,
+      "footage_contrast_low": 18
+    },
+    "findings": [
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 2.51,
+        "ref": {
+          "domId": "c01-tag",
+          "hfId": null
+        },
+        "message": "\"content\" renders at 42px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 42,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 4,
+        "ref": {
+          "domId": "c02-tag",
+          "hfId": null
+        },
+        "message": "\"SIX HOURS\" renders at 54px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 54,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "footage_contrast_low",
+        "severity": "warning",
+        "at": 4,
+        "ref": {
+          "domId": "c02-tag",
+          "hfId": null
+        },
+        "message": "\"SIX HOURS\" sits at 1.39:1 against the footage (and any scrim over it) behind it at 4.00s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+        "evidence": {
+          "contrastRatio": 1.3893570994692435,
+          "textColor": "rgb(17, 17, 17)",
+          "sampledFootageRgb": {
+            "r": 54,
+            "g": 44,
+            "b": 38
+          },
+          "compositedBackgroundRgb": {
+            "r": 54,
+            "g": 44,
+            "b": 38
+          },
+          "sourceRegion": {
+            "x": 48,
+            "y": 1802,
+            "width": 438,
+            "height": 152
+          }
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 5.22,
+        "ref": {
+          "domId": "c03-tag",
+          "hfId": null
+        },
+        "message": "\"FIVE TOOLS\" renders at 54px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 54,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "footage_contrast_low",
+        "severity": "warning",
+        "at": 5.22,
+        "ref": {
+          "domId": null,
+          "hfId": null
+        },
+        "message": "\"per edit\" sits at 1.68:1 against the footage (and any scrim over it) behind it at 5.22s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+        "evidence": {
+          "contrastRatio": 1.680444748161169,
+          "textColor": "rgb(153, 153, 153)",
+          "sampledFootageRgb": {
+            "r": 166,
+            "g": 95,
+            "b": 84
+          },
+          "compositedBackgroundRgb": {
+            "r": 166,
+            "g": 95,
+            "b": 84
+          },
+          "sourceRegion": {
+            "x": 804,
+            "y": 1902,
+            "width": 394,
+            "height": 28
+          }
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "footage_contrast_low",
+        "severity": "warning",
+        "at": 5.31,
+        "ref": {
+          "domId": "c03-tag",
+          "hfId": null
+        },
+        "message": "\"FIVE TOOLS\" sits at 2.74:1 against the footage (and any scrim over it) behind it at 5.31s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+        "evidence": {
+          "contrastRatio": 2.7427104612128024,
+          "textColor": "rgb(17, 17, 17)",
+          "sampledFootageRgb": {
+            "r": 125,
+            "g": 78,
+            "b": 70
+          },
+          "compositedBackgroundRgb": {
+            "r": 125,
+            "g": 78,
+            "b": 70
+          },
+          "sourceRegion": {
+            "x": 768,
+            "y": 1802,
+            "width": 466,
+            "height": 152
+          }
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 7.23,
+        "ref": {
+          "domId": "c04-tag",
+          "hfId": null
+        },
+        "message": "\"transcribe\" renders at 42px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 42,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 7.23,
+        "ref": {
+          "domId": null,
+          "hfId": null
+        },
+        "message": "\"→\" renders at 42px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 42,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "footage_contrast_low",
+        "severity": "warning",
+        "at": 7.23,
+        "ref": {
+          "domId": null,
+          "hfId": null
+        },
+        "message": "\"→\" sits at 1.95:1 against the footage (and any scrim over it) behind it at 7.23s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+        "evidence": {
+          "contrastRatio": 1.9545075117823199,
+          "textColor": "rgb(153, 153, 153)",
+          "sampledFootageRgb": {
+            "r": 238,
+            "g": 209,
+            "b": 179
+          },
+          "compositedBackgroundRgb": {
+            "r": 238,
+            "g": 209,
+            "b": 179
+          },
+          "sourceRegion": {
+            "x": 350,
+            "y": 90,
+            "width": 50,
+            "height": 60
+          }
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 8.83,
+        "ref": {
+          "domId": "c05-tag",
+          "hfId": null
+        },
+        "message": "\"cut\" renders at 42px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 42,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 10.27,
+        "ref": {
+          "domId": "c06-tag",
+          "hfId": null
+        },
+        "message": "\"design\" renders at 42px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 42,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "footage_contrast_low",
+        "severity": "warning",
+        "at": 10.27,
+        "ref": {
+          "domId": "c06-tag",
+          "hfId": null
+        },
+        "message": "\"design\" sits at 1.68:1 against the footage (and any scrim over it) behind it at 10.27s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+        "evidence": {
+          "contrastRatio": 1.6803834901020849,
+          "textColor": "rgb(17, 17, 17)",
+          "sampledFootageRgb": {
+            "r": 70,
+            "g": 56,
+            "b": 48
+          },
+          "compositedBackgroundRgb": {
+            "r": 70,
+            "g": 56,
+            "b": 48
+          },
+          "sourceRegion": {
+            "x": 48,
+            "y": 1850,
+            "width": 302,
+            "height": 98
+          }
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 12.91,
+        "ref": {
+          "domId": "c07-tag",
+          "hfId": null
+        },
+        "message": "\"drag. drop.\" renders at 42px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 42,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "footage_contrast_low",
+        "severity": "warning",
+        "at": 12.91,
+        "ref": {
+          "domId": "c07-tag",
+          "hfId": null
+        },
+        "message": "\"drag. drop.\" sits at 1.68:1 against the footage (and any scrim over it) behind it at 12.91s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+        "evidence": {
+          "contrastRatio": 1.6799610258350621,
+          "textColor": "rgb(17, 17, 17)",
+          "sampledFootageRgb": {
+            "r": 69,
+            "g": 56,
+            "b": 52
+          },
+          "compositedBackgroundRgb": {
+            "r": 69,
+            "g": 56,
+            "b": 52
+          },
+          "sourceRegion": {
+            "x": 888,
+            "y": 1850,
+            "width": 344,
+            "height": 98
+          }
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 16,
+        "ref": {
+          "domId": "c09-tag",
+          "hfId": null
+        },
+        "message": "\"Cloud\" renders at 46px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 46,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 16,
+        "ref": {
+          "domId": null,
+          "hfId": null
+        },
+        "message": "\"Clips\" renders at 46px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 46,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 18.03,
+        "ref": {
+          "domId": "c10-tag",
+          "hfId": null
+        },
+        "message": "\"upload. done.\" renders at 42px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 42,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "footage_contrast_low",
+        "severity": "warning",
+        "at": 18.03,
+        "ref": {
+          "domId": "c10-tag",
+          "hfId": null
+        },
+        "message": "\"upload. done.\" sits at 2.03:1 against the footage (and any scrim over it) behind it at 18.03s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+        "evidence": {
+          "contrastRatio": 2.0266546517259663,
+          "textColor": "rgb(17, 17, 17)",
+          "sampledFootageRgb": {
+            "r": 78,
+            "g": 69,
+            "b": 66
+          },
+          "compositedBackgroundRgb": {
+            "r": 78,
+            "g": 69,
+            "b": 66
+          },
+          "sourceRegion": {
+            "x": 822,
+            "y": 1210,
+            "width": 410,
+            "height": 98
+          }
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 23.23,
+        "ref": {
+          "domId": "c11-t1",
+          "hfId": null
+        },
+        "message": "\"word\" renders at 42px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 42,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 23.23,
+        "ref": {
+          "domId": null,
+          "hfId": null
+        },
+        "message": "\"every\" renders at 42px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 42,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "footage_contrast_low",
+        "severity": "warning",
+        "at": 23.23,
+        "ref": {
+          "domId": "c11-t1",
+          "hfId": null
+        },
+        "message": "\"word\" sits at 1.06:1 against the footage (and any scrim over it) behind it at 23.23s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+        "evidence": {
+          "contrastRatio": 1.0648284652342426,
+          "textColor": "rgb(17, 17, 17)",
+          "sampledFootageRgb": {
+            "r": 29,
+            "g": 23,
+            "b": 19
+          },
+          "compositedBackgroundRgb": {
+            "r": 29,
+            "g": 23,
+            "b": 19
+          },
+          "sourceRegion": {
+            "x": 48,
+            "y": 1778,
+            "width": 342,
+            "height": 98
+          }
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "footage_contrast_low",
+        "severity": "warning",
+        "at": 23.23,
+        "ref": {
+          "domId": null,
+          "hfId": null
+        },
+        "message": "\"every\" sits at 2.79:1 against the footage (and any scrim over it) behind it at 23.23s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+        "evidence": {
+          "contrastRatio": 2.7881703860044045,
+          "textColor": "rgb(102, 102, 102)",
+          "sampledFootageRgb": {
+            "r": 40,
+            "g": 32,
+            "b": 26
+          },
+          "compositedBackgroundRgb": {
+            "r": 40,
+            "g": 32,
+            "b": 26
+          },
+          "sourceRegion": {
+            "x": 82,
+            "y": 1796,
+            "width": 134,
+            "height": 60
+          }
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 24.94,
+        "ref": {
+          "domId": "c11-t2",
+          "hfId": null
+        },
+        "message": "\"pause\" renders at 42px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 42,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "footage_contrast_low",
+        "severity": "warning",
+        "at": 24.94,
+        "ref": {
+          "domId": "c11-t2",
+          "hfId": null
+        },
+        "message": "\"pause\" sits at 1.69:1 against the footage (and any scrim over it) behind it at 24.94s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+        "evidence": {
+          "contrastRatio": 1.6939840303946687,
+          "textColor": "rgb(17, 17, 17)",
+          "sampledFootageRgb": {
+            "r": 72,
+            "g": 56,
+            "b": 48
+          },
+          "compositedBackgroundRgb": {
+            "r": 72,
+            "g": 56,
+            "b": 48
+          },
+          "sourceRegion": {
+            "x": 48,
+            "y": 1908,
+            "width": 370,
+            "height": 98
+          }
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 27.95,
+        "ref": {
+          "domId": "c12-l1",
+          "hfId": null
+        },
+        "message": "\"stat card\" renders at 38px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 38,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "footage_contrast_low",
+        "severity": "warning",
+        "at": 27.95,
+        "ref": {
+          "domId": "c12-l1",
+          "hfId": null
+        },
+        "message": "\"stat card\" sits at 1.58:1 against the footage (and any scrim over it) behind it at 27.95s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+        "evidence": {
+          "contrastRatio": 1.5826933548439783,
+          "textColor": "rgb(17, 17, 17)",
+          "sampledFootageRgb": {
+            "r": 62,
+            "g": 53,
+            "b": 50
+          },
+          "compositedBackgroundRgb": {
+            "r": 62,
+            "g": 53,
+            "b": 50
+          },
+          "sourceRegion": {
+            "x": 906,
+            "y": 1328,
+            "width": 326,
+            "height": 92
+          }
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 29.25,
+        "ref": {
+          "domId": "c12-l2",
+          "hfId": null
+        },
+        "message": "\"comparison diagram\" renders at 38px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 38,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "footage_contrast_low",
+        "severity": "warning",
+        "at": 29.25,
+        "ref": {
+          "domId": "c12-l2",
+          "hfId": null
+        },
+        "message": "\"comparison diagram\" sits at 1.48:1 against the footage (and any scrim over it) behind it at 29.25s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+        "evidence": {
+          "contrastRatio": 1.4809059076596756,
+          "textColor": "rgb(17, 17, 17)",
+          "sampledFootageRgb": {
+            "r": 56,
+            "g": 49,
+            "b": 46
+          },
+          "compositedBackgroundRgb": {
+            "r": 56,
+            "g": 49,
+            "b": 46
+          },
+          "sourceRegion": {
+            "x": 646,
+            "y": 1328,
+            "width": 588,
+            "height": 92
+          }
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 38.99,
+        "ref": {
+          "domId": "c13-t1",
+          "hfId": null
+        },
+        "message": "\"captions\" renders at 32px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 32,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "footage_contrast_low",
+        "severity": "warning",
+        "at": 38.99,
+        "ref": {
+          "domId": "c13-t1",
+          "hfId": null
+        },
+        "message": "\"captions\" sits at 2.25:1 against the footage (and any scrim over it) behind it at 38.99s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+        "evidence": {
+          "contrastRatio": 2.246647447960045,
+          "textColor": "rgb(17, 17, 17)",
+          "sampledFootageRgb": {
+            "r": 94,
+            "g": 73,
+            "b": 62
+          },
+          "compositedBackgroundRgb": {
+            "r": 94,
+            "g": 73,
+            "b": 62
+          },
+          "sourceRegion": {
+            "x": 48,
+            "y": 1920,
+            "width": 218,
+            "height": 80
+          }
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 39.92,
+        "ref": {
+          "domId": "c13-t2",
+          "hfId": null
+        },
+        "message": "\"graphics\" renders at 32px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 32,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "footage_contrast_low",
+        "severity": "warning",
+        "at": 39.92,
+        "ref": {
+          "domId": "c13-t2",
+          "hfId": null
+        },
+        "message": "\"graphics\" sits at 1.01:1 against the footage (and any scrim over it) behind it at 39.92s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+        "evidence": {
+          "contrastRatio": 1.006379104607957,
+          "textColor": "rgb(17, 17, 17)",
+          "sampledFootageRgb": {
+            "r": 23,
+            "g": 14,
+            "b": 13
+          },
+          "compositedBackgroundRgb": {
+            "r": 23,
+            "g": 14,
+            "b": 13
+          },
+          "sourceRegion": {
+            "x": 400,
+            "y": 1920,
+            "width": 220,
+            "height": 80
+          }
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 45.47,
+        "ref": {
+          "domId": "c14-tag",
+          "hfId": null
+        },
+        "message": "\"editable\" renders at 46px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 46,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 45.47,
+        "ref": {
+          "domId": null,
+          "hfId": null
+        },
+        "message": "\"every layer\" renders at 46px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 46,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "footage_contrast_low",
+        "severity": "warning",
+        "at": 45.47,
+        "ref": {
+          "domId": "c14-tag",
+          "hfId": null
+        },
+        "message": "\"editable\" sits at 1.10:1 against the footage (and any scrim over it) behind it at 45.47s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+        "evidence": {
+          "contrastRatio": 1.1003490842094323,
+          "textColor": "rgb(17, 17, 17)",
+          "sampledFootageRgb": {
+            "r": 35,
+            "g": 25,
+            "b": 24
+          },
+          "compositedBackgroundRgb": {
+            "r": 35,
+            "g": 25,
+            "b": 24
+          },
+          "sourceRegion": {
+            "x": 342,
+            "y": 1718,
+            "width": 594,
+            "height": 102
+          }
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "footage_contrast_low",
+        "severity": "warning",
+        "at": 51.23,
+        "ref": {
+          "domId": "c15-t1",
+          "hfId": null
+        },
+        "message": "\"6h\" sits at 1.13:1 against the footage (and any scrim over it) behind it at 51.23s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+        "evidence": {
+          "contrastRatio": 1.1254339894065108,
+          "textColor": "rgb(17, 17, 17)",
+          "sampledFootageRgb": {
+            "r": 35,
+            "g": 28,
+            "b": 25
+          },
+          "compositedBackgroundRgb": {
+            "r": 35,
+            "g": 28,
+            "b": 25
+          },
+          "sourceRegion": {
+            "x": 366,
+            "y": 1636,
+            "width": 178,
+            "height": 128
+          }
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "footage_contrast_low",
+        "severity": "warning",
+        "at": 53.74,
+        "ref": {
+          "domId": "c15-t2",
+          "hfId": null
+        },
+        "message": "\"6min\" sits at 1.10:1 against the footage (and any scrim over it) behind it at 53.74s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+        "evidence": {
+          "contrastRatio": 1.1013291423357203,
+          "textColor": "rgb(17, 17, 17)",
+          "sampledFootageRgb": {
+            "r": 33,
+            "g": 26,
+            "b": 23
+          },
+          "compositedBackgroundRgb": {
+            "r": 33,
+            "g": 26,
+            "b": 23
+          },
+          "sourceRegion": {
+            "x": 566,
+            "y": 1636,
+            "width": 348,
+            "height": 128
+          }
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "footage_contrast_low",
+        "severity": "warning",
+        "at": 53.74,
+        "ref": {
+          "domId": "c15-line",
+          "hfId": null
+        },
+        "message": "\"get your edit back.\" sits at 1.03:1 against the footage (and any scrim over it) behind it at 53.74s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+        "evidence": {
+          "contrastRatio": 1.0256262064488841,
+          "textColor": "rgb(17, 17, 17)",
+          "sampledFootageRgb": {
+            "r": 27,
+            "g": 18,
+            "b": 16
+          },
+          "compositedBackgroundRgb": {
+            "r": 27,
+            "g": 18,
+            "b": 16
+          },
+          "sourceRegion": {
+            "x": 402,
+            "y": 1790,
+            "width": 478,
+            "height": 88
+          }
+        },
+        "hasSuggestedOp": false
+      }
+    ],
+    "skipped": []
+  },
+  {
+    "run": "15",
+    "expectation": "product-demo reference",
+    "sampledFrames": 35,
+    "errorCount": 2,
+    "warningCount": 30,
+    "rules": {
+      "caption_type_too_small": 17,
+      "fabricated_content": 2,
+      "footage_contrast_low": 4,
+      "hero_type_too_small": 8,
+      "soft_cut": 1
+    },
+    "findings": [
+      {
+        "rule": "fabricated_content",
+        "severity": "error",
+        "at": 17.6,
+        "ref": {
+          "domId": null,
+          "hfId": "hf-8awp"
+        },
+        "message": "\"1.2\" is on screen but is not spoken in the transcript, not a recorded allowed term, and not a fact about this project. Ground it or remove it.",
+        "evidence": {
+          "text": "1.2 GB",
+          "number": "1.2"
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "fabricated_content",
+        "severity": "error",
+        "at": 20.9,
+        "ref": {
+          "domId": "c5-chip2",
+          "hfId": "hf-81z3"
+        },
+        "message": "\"14\" is on screen but is not spoken in the transcript, not a recorded allowed term, and not a fact about this project. Ground it or remove it.",
+        "evidence": {
+          "text": "14 pauses ✓",
+          "number": "14"
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "hero_type_too_small",
+        "severity": "warning",
+        "at": 1.25,
+        "ref": {
+          "domId": null,
+          "hfId": null
+        },
+        "message": "\"Time elapsed per video\" is laid out as the hero of this beat but renders at 24px, under the 180px portrait floor. Either scale it up or redesign the panel — this is the size drift the spike found in every timid run.",
+        "evidence": {
+          "fontSizePx": 24,
+          "floorPx": 180,
+          "widthShare": 0.8796296296296297
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 15.51,
+        "ref": {
+          "domId": null,
+          "hfId": null
+        },
+        "message": "\"Cloud\" renders at 44px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 44,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 15.51,
+        "ref": {
+          "domId": null,
+          "hfId": null
+        },
+        "message": "\"Clips\" renders at 44px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 44,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 15.51,
+        "ref": {
+          "domId": null,
+          "hfId": null
+        },
+        "message": "\"↑\" renders at 44px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 44,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 15.51,
+        "ref": {
+          "domId": null,
+          "hfId": null
+        },
+        "message": "\"Drop raw footage\" renders at 42px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 42,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "footage_contrast_low",
+        "severity": "warning",
+        "at": 15.51,
+        "ref": {
+          "domId": null,
+          "hfId": null,
+          "selector": ".dropzone"
+        },
+        "message": "the dropzone panel at 15.51s separates from the footage behind it by only 1.05:1 (floor 1.5:1). This is the glass-over-dark-clothing failure from runs 07 and 17 — the surface is there in the markup and absent on screen.",
+        "evidence": {
+          "fillColor": "rgba(91, 140, 255, 0.06)",
+          "sampledFootageRgb": {
+            "r": 96,
+            "g": 81,
+            "b": 72
+          },
+          "compositedPanelRgb": {
+            "r": 95.69999999999999,
+            "g": 84.54,
+            "b": 82.97999999999999
+          },
+          "contrastRatio": 1.0491378224640087,
+          "rect": {
+            "x": 171,
+            "y": 778.0028076171875,
+            "width": 738,
+            "height": 420
+          }
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 17.95,
+        "ref": {
+          "domId": null,
+          "hfId": null
+        },
+        "message": "\"raw_take_03.mp4\" renders at 33px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 33,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 21.25,
+        "ref": {
+          "domId": null,
+          "hfId": null
+        },
+        "message": "\"Analyzing · raw_take_03.mp4\" renders at 25px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 25,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 24,
+        "ref": {
+          "domId": "c5-chip1",
+          "hfId": null
+        },
+        "message": "\"152 words ✓\" renders at 29px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 29,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 24,
+        "ref": {
+          "domId": "c5-chip2",
+          "hfId": null
+        },
+        "message": "\"14 pauses ✓\" renders at 29px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 29,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 27.75,
+        "ref": {
+          "domId": null,
+          "hfId": null
+        },
+        "message": "\"Scene plan\" renders at 25px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 25,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 29.2,
+        "ref": {
+          "domId": null,
+          "hfId": null
+        },
+        "message": "\"[card]\" renders at 27px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 27,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "hero_type_too_small",
+        "severity": "warning",
+        "at": 29.2,
+        "ref": {
+          "domId": null,
+          "hfId": null
+        },
+        "message": "\"6h stat\" is laid out as the hero of this beat but renders at 32px, under the 180px portrait floor. Either scale it up or redesign the panel — this is the size drift the spike found in every timid run.",
+        "evidence": {
+          "fontSizePx": 32,
+          "floorPx": 180,
+          "widthShare": 0.5861111111111111
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 31.45,
+        "ref": {
+          "domId": null,
+          "hfId": null
+        },
+        "message": "\"[diagram]\" renders at 27px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 27,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "hero_type_too_small",
+        "severity": "warning",
+        "at": 31.45,
+        "ref": {
+          "domId": null,
+          "hfId": null
+        },
+        "message": "\"before / after\" is laid out as the hero of this beat but renders at 32px, under the 180px portrait floor. Either scale it up or redesign the panel — this is the size drift the spike found in every timid run.",
+        "evidence": {
+          "fontSizePx": 32,
+          "floorPx": 180,
+          "widthShare": 0.5413483796296297
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 32.35,
+        "ref": {
+          "domId": null,
+          "hfId": null
+        },
+        "message": "\"[nothing]\" renders at 27px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 27,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 32.35,
+        "ref": {
+          "domId": null,
+          "hfId": null
+        },
+        "message": "\"you talking\" renders at 32px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 32,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "hero_type_too_small",
+        "severity": "warning",
+        "at": 37.85,
+        "ref": {
+          "domId": null,
+          "hfId": null
+        },
+        "message": "\"Captions\" is laid out as the hero of this beat but renders at 33px, under the 180px portrait floor. Either scale it up or redesign the panel — this is the size drift the spike found in every timid run.",
+        "evidence": {
+          "fontSizePx": 33,
+          "floorPx": 180,
+          "widthShare": 0.6416811342592592
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "hero_type_too_small",
+        "severity": "warning",
+        "at": 37.85,
+        "ref": {
+          "domId": null,
+          "hfId": null
+        },
+        "message": "\"Graphics\" is laid out as the hero of this beat but renders at 33px, under the 180px portrait floor. Either scale it up or redesign the panel — this is the size drift the spike found in every timid run.",
+        "evidence": {
+          "fontSizePx": 33,
+          "floorPx": 180,
+          "widthShare": 0.6878327546296297
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "hero_type_too_small",
+        "severity": "warning",
+        "at": 37.85,
+        "ref": {
+          "domId": null,
+          "hfId": null
+        },
+        "message": "\"Timing\" is laid out as the hero of this beat but renders at 33px, under the 180px portrait floor. Either scale it up or redesign the panel — this is the size drift the spike found in every timid run.",
+        "evidence": {
+          "fontSizePx": 33,
+          "floorPx": 180,
+          "widthShare": 0.6331597222222223
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "hero_type_too_small",
+        "severity": "warning",
+        "at": 37.85,
+        "ref": {
+          "domId": null,
+          "hfId": null
+        },
+        "message": "\"Sound\" is laid out as the hero of this beat but renders at 33px, under the 180px portrait floor. Either scale it up or redesign the panel — this is the size drift the spike found in every timid run.",
+        "evidence": {
+          "fontSizePx": 33,
+          "floorPx": 180,
+          "widthShare": 0.6001880787037037
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 39.35,
+        "ref": {
+          "domId": "c8-d1",
+          "hfId": null
+        },
+        "message": "\"✓\" renders at 27px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 27,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "footage_contrast_low",
+        "severity": "warning",
+        "at": 39.35,
+        "ref": {
+          "domId": "c8-d1",
+          "hfId": null
+        },
+        "message": "\"✓\" sits at 1.12:1 against the footage (and any scrim over it) behind it at 39.35s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+        "evidence": {
+          "contrastRatio": 1.1230590185406804,
+          "textColor": "rgb(6, 40, 28)",
+          "sampledFootageRgb": {
+            "r": 31,
+            "g": 25,
+            "b": 20
+          },
+          "compositedBackgroundRgb": {
+            "r": 22,
+            "g": 24,
+            "b": 29
+          },
+          "sourceRegion": {
+            "x": 86,
+            "y": 1600,
+            "width": 52,
+            "height": 52
+          }
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 40,
+        "ref": {
+          "domId": "c8-d2",
+          "hfId": null
+        },
+        "message": "\"✓\" renders at 27px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 27,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "footage_contrast_low",
+        "severity": "warning",
+        "at": 40,
+        "ref": {
+          "domId": "c8-d2",
+          "hfId": null
+        },
+        "message": "\"✓\" sits at 1.12:1 against the footage (and any scrim over it) behind it at 40.00s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+        "evidence": {
+          "contrastRatio": 1.1230590185406804,
+          "textColor": "rgb(6, 40, 28)",
+          "sampledFootageRgb": {
+            "r": 28,
+            "g": 21,
+            "b": 16
+          },
+          "compositedBackgroundRgb": {
+            "r": 22,
+            "g": 24,
+            "b": 29
+          },
+          "sourceRegion": {
+            "x": 86,
+            "y": 1692,
+            "width": 52,
+            "height": 52
+          }
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 43.45,
+        "ref": {
+          "domId": "c9-ph",
+          "hfId": null
+        },
+        "message": "\"Ask CloudClips…\" renders at 33px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 33,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "caption_type_too_small",
+        "severity": "warning",
+        "at": 43.45,
+        "ref": {
+          "domId": "c9-send",
+          "hfId": null
+        },
+        "message": "\"↑\" renders at 36px, under the 56px floor for readable type on a phone.",
+        "evidence": {
+          "fontSizePx": 36,
+          "floorPx": 56
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "footage_contrast_low",
+        "severity": "warning",
+        "at": 43.45,
+        "ref": {
+          "domId": null,
+          "hfId": null
+        },
+        "message": "\"5\" sits at 1.13:1 against the footage (and any scrim over it) behind it at 43.45s (floor 3:1). Declared colours pass; the actual frame does not — this is the dark-panel-on-a-black-shirt failure from runs 07 and 17.",
+        "evidence": {
+          "contrastRatio": 1.1267687365838035,
+          "textColor": "rgb(16, 19, 26)",
+          "sampledFootageRgb": {
+            "r": 34,
+            "g": 26,
+            "b": 23
+          },
+          "compositedBackgroundRgb": {
+            "r": 28,
+            "g": 31,
+            "b": 38
+          },
+          "sourceRegion": {
+            "x": 1002,
+            "y": 1590,
+            "width": 182,
+            "height": 130
+          }
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "soft_cut",
+        "severity": "warning",
+        "at": 50.9,
+        "ref": {
+          "domId": null,
+          "selector": ".card-host[data-card-id=\"card-10\"]"
+        },
+        "message": ".card-host[data-card-id=\"card-10\"] enters over 0.30s at 50.90s. A scene change reads as an edit only when it cuts in 0.12s or less.",
+        "evidence": {
+          "selector": ".card-host[data-card-id=\"card-10\"]",
+          "durationSeconds": 0.3,
+          "thresholdSeconds": 0.12
+        },
+        "hasSuggestedOp": false
+      },
+      {
+        "rule": "hero_type_too_small",
+        "severity": "warning",
+        "at": 56,
+        "ref": {
+          "domId": "c10-mark",
+          "hfId": null
+        },
+        "message": "\"Cloud\" is laid out as the hero of this beat but renders at 30px, under the 180px portrait floor. Either scale it up or redesign the panel — this is the size drift the spike found in every timid run.",
+        "evidence": {
+          "fontSizePx": 30,
+          "floorPx": 180,
+          "widthShare": 1
+        },
+        "hasSuggestedOp": false
+      }
+    ],
+    "skipped": []
+  }
+]

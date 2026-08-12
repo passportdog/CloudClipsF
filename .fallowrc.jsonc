@@ -20,6 +20,9 @@
     "packages/cli/scripts/generate-font-data.ts",
     "packages/engine/scripts/test-fitTextFontSize-browser.ts",
     "packages/aws-lambda/scripts/*.ts",
+    // CloudClips Stage 1 harnesses: run by hand via `bun scripts/<name>.ts` to
+    // produce the evidence in stage1/evidence/, never imported.
+    "packages/cloudclips/scripts/*.ts",
     // Built as standalone IIFE for the browser-side sandbox runtime;
     // referenced by file path (not import) in build-hyperframes-runtime-artifact.ts.
     "packages/core/src/runtime/entry.ts",
@@ -57,6 +60,10 @@
   ],
   "ignorePatterns": [
     "docs/**",
+    // Stage 0 spike artifacts: agent-authored composition HTML handed over for
+    // Stage 1 to validate against. Data, not project source — their
+    // <script src="vendor/gsap.min.js"> resolves only inside a staged project dir.
+    "spike-handoff/**",
     // Chrome browser binaries downloaded by puppeteer — not project source.
     "chrome/**",
     // Standalone spike scripts and benchmark runners used during R&D.
